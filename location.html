@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Location | TTN Electronics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --red: #E53935;
+  --black: #212121;
+  --gray: #757575;
+  --light: #F5F5F5;
+  --white: #fff;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --outline-color: rgba(0, 0, 0, 0.1);
+}
+
+* { 
+  box-sizing: border-box; 
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--light);
+  color: var(--black);
+  transition: var(--transition);
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  font-weight: 900;
+  color: var(--red);
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.tagline {
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background: var(--light);
+  color: var(--red);
+}
+
+nav a.active {
+  background: var(--red);
+  color: white;
+}
+
+/* Login/Logout button */
+.login-btn, .logout-btn {
+  background: var(--light);
+  border: 1px solid #ddd;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.login-btn:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.logout-btn {
+  background: var(--gray);
+  color: white;
+  border: none;
+}
+
+.logout-btn:hover {
+  background: var(--black);
+}
+
+/* Admin badge */
+.admin-badge {
+  background: var(--red);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* User status area */
+.user-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.user-email {
+  font-weight: 600;
+  color: var(--black);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--red) 0%, #c62828 100%);
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  border-radius: 0 0 20px 20px;
+  margin: 0 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  font-weight: 900;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page-content {
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Location Intro */
+.location-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.location-intro.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.location-intro h2 {
+  font-size: 2.5rem;
+  color: var(--black);
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.location-intro p {
+  color: var(--gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Location Container */
+.location-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: 0.2s;
+}
+
+.location-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .location-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Map Section */
+.map-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.map-title {
+  font-size: 1.5rem;
+  color: var(--black);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.map-title i {
+  color: var(--red);
+}
+
+.map-container {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  height: 450px;
+  position: relative;
+}
+
+#googleMap {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.map-address {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: var(--transition);
+  border: 3px solid transparent;
+}
+
+.map-address:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  border-color: rgba(229, 57, 53, 0.2);
+}
+
+.address-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.address-item i {
+  color: var(--red);
+  font-size: 1.2rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.address-content h4 {
+  color: var(--black);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.address-content p {
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* Hours Section */
+.hours-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hours-title {
+  font-size: 1.5rem;
+  color: var(--black);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hours-title i {
+  color: var(--red);
+}
+
+.edit-hours-btn {
+  background: rgba(229, 57, 53, 0.1);
+  color: var(--red);
+  border: 2px solid var(--red);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: var(--transition);
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.edit-hours-btn:hover {
+  background: var(--red);
+  color: white;
+}
+
+.hours-container {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  flex-grow: 1;
+  transition: var(--transition);
+  border: 3px solid transparent;
+}
+
+.hours-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  border-color: rgba(229, 57, 53, 0.2);
+}
+
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hour-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.hour-item:last-child {
+  border-bottom: none;
+}
+
+.day {
+  font-weight: 600;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.day i {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.time {
+  color: var(--black);
+  font-weight: 500;
+  background: var(--light);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.closed {
+  color: #f44336;
+  background: rgba(244, 67, 54, 0.1);
+}
+
+.open-now-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #4CAF50;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+  animation: pulse 2s infinite;
+}
+
+/* Contact Info Section */
+.contact-info-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: 0.4s;
+}
+
+.contact-info-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: var(--transition);
+  border: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  border-color: rgba(229, 57, 53, 0.3);
+}
+
+.contact-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--light);
+  color: var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: var(--transition);
+}
+
+.contact-card:hover .contact-icon {
+  background: var(--red);
+  color: white;
+  transform: scale(1.1) rotate(5deg);
+}
+
+.contact-card h3 {
+  font-size: 1.5rem;
+  color: var(--black);
+  font-weight: 700;
+}
+
+.contact-card p {
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+.contact-card a {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-card a:hover {
+  color: #c62828;
+  gap: 0.8rem;
+}
+
+/* Directions Section */
+.directions-section {
+  margin-top: 6rem;
+  padding-top: 4rem;
+  border-top: 1px solid #eee;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: 0.6s;
+}
+
+.directions-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.directions-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--black);
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+}
+
+.directions-section p {
+  text-align: center;
+  color: var(--gray);
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.directions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.direction-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: var(--transition);
+  border: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.direction-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  border-color: rgba(229, 57, 53, 0.2);
+}
+
+.direction-card h3 {
+  font-size: 1.3rem;
+  color: var(--black);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.direction-card h3 i {
+  color: var(--red);
+}
+
+.direction-card p {
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black);
+  color: white;
+  padding: 4rem 2rem 2rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo .logo {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo .tagline {
+  color: rgba(255,255,255,0.7);
+}
+
+.footer-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--red);
+  padding-left: 5px;
+}
+
+.contact-info {
+  list-style: none;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+}
+
+/* ===== MODALS ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+  margin-bottom: 1.5rem;
+  color: var(--black);
+  font-size: 1.8rem;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  width: 100%;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.btn-primary:hover {
+  background: #d32f2f;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(229, 57, 53, 0.3);
+}
+
+.btn-secondary {
+  background: var(--light);
+  color: var(--black);
+  border: 1px solid #ddd;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+/* Loading Indicator */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(229, 57, 53, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--red);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== NOTIFICATIONS ===== */
+.notification {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 2000;
+  animation: slideInRight 0.3s ease;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.notification.success {
+  background: #4CAF50;
+}
+
+.notification.error {
+  background: #f44336;
+}
+
+.notification.info {
+  background: #2196F3;
+}
+
+.notification.warning {
+  background: #ff9800;
+}
+
+.notification button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.notification button:hover {
+  opacity: 1;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero {
+    margin: 0 1rem;
+    padding: 4rem 1rem;
+  }
+  
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+  
+  .page-content {
+    padding: 3rem 1rem;
+  }
+  
+  .map-container {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  nav {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .hero {
+    margin: 0;
+    border-radius: 0;
+    padding: 3rem 1rem;
+    min-height: 250px;
+  }
+  
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .location-intro h2,
+  .directions-section h2 {
+    font-size: 2rem;
+  }
+  
+  .user-status {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .modal-content {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .hours-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .edit-hours-btn {
+    align-self: flex-start;
+  }
+  
+  .map-container {
+    height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+  
+  .location-intro h2,
+  .directions-section h2 {
+    font-size: 1.8rem;
+  }
+  
+  .map-address,
+  .hours-container,
+  .contact-card,
+  .direction-card {
+    padding: 1.5rem;
+  }
+  
+  .hour-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .time {
+    min-width: unset;
+    width: 100%;
+    text-align: left;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .contact-info li {
+    justify-content: center;
+  }
+  
+  .map-container {
+    height: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <div class="logo">TTN</div>
+    <div class="tagline">Electronic Shop</div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="location.html" class="active">Location</a>
+  </nav>
+  
+  <!-- User status area -->
+  <div class="user-status" id="userStatus">
+    <span id="userEmail"></span>
+    <span class="admin-badge" id="adminBadge" style="display: none;">Admin</span>
+    <button class="login-btn" id="loginBtn" onclick="openPasswordModal()">Login</button>
+    <button class="logout-btn" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Visit Our Store</h1>
+    <p>Find us easily in Tetouan, Morocco. Our friendly staff is ready to assist you with all your electronic needs.</p>
+  </div>
+</section>
+
+<!-- Page Content -->
+<main class="page-content">
+  
+  <!-- Location Introduction -->
+  <section class="location-intro" id="locationIntro">
+    <h2>Our Location</h2>
+    <p>Conveniently located in the heart of Tetouan, our store offers a wide selection of electronics and professional services. Visit us today!</p>
+  </section>
+  
+  <!-- Location Container -->
+  <div class="location-container" id="locationContainer">
+    <!-- Map Section -->
+    <section class="map-section">
+      <h3 class="map-title">
+        <i class="fas fa-map-marker-alt"></i> Store Location
+      </h3>
+      
+      <div class="map-container">
+        <iframe 
+          id="googleMap"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d202.83693356596655!2d-5.374034!3d35.5687415!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0b438139a8c1b3%3A0x9bcc1bc17c2c010!2sTTN%20TETOUAN%20TAMUDA%20NEGOCE!5e0!3m2!1sen!2sma!4v1767298827573!5m2!1sen!2sma" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      
+      <div class="map-address">
+        <div class="address-item">
+          <i class="fas fa-store"></i>
+          <div class="address-content">
+            <h4>TTN TETOUAN TAMUDA NEGOCE</h4>
+            <p>Tetouan, Morocco</p>
+          </div>
+        </div>
+        
+        <div class="address-item">
+          <i class="fas fa-map"></i>
+          <div class="address-content">
+            <h4>City & Country</h4>
+            <p>Tetouan, Morocco</p>
+          </div>
+        </div>
+        
+        <div class="address-item">
+          <i class="fas fa-phone"></i>
+          <div class="address-content">
+            <h4>Phone Number</h4>
+            <p>+212 600-123-456</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Hours Section -->
+    <section class="hours-section">
+      <div class="hours-title">
+        <div>
+          <i class="fas fa-clock"></i> Working Hours
+        </div>
+        <button class="edit-hours-btn" id="editHoursBtn" onclick="openHoursModal()">
+          <i class="fas fa-edit"></i> Edit Hours
+        </button>
+      </div>
+      
+      <div class="hours-container">
+        <div class="hours-list" id="hoursList">
+          <!-- Hours will be loaded from localStorage -->
+        </div>
+        
+        <div id="openNowStatus">
+          <!-- Open/Closed status will be calculated and displayed here -->
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <!-- Contact Info Section -->
+  <section class="contact-info-section" id="contactInfoSection">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <i class="fas fa-phone-alt"></i>
+      </div>
+      <h3>Call Us</h3>
+      <p>Have questions? Call us directly during business hours.</p>
+      <a href="tel:+212600123456">
+        <i class="fas fa-phone"></i> +212 600-123-456
+      </a>
+    </div>
+    
+    <div class="contact-card">
+      <div class="contact-icon">
+        <i class="fas fa-envelope"></i>
+      </div>
+      <h3>Email Us</h3>
+      <p>Send us an email anytime. We'll respond within 24 hours.</p>
+      <a href="mailto:info@ttnelectronics.com">
+        <i class="fas fa-envelope"></i> info@ttnelectronics.com
+      </a>
+    </div>
+    
+    <div class="contact-card">
+      <div class="contact-icon">
+        <i class="fas fa-car"></i>
+      </div>
+      <h3>Parking Available</h3>
+      <p>Free parking available for customers in front of the store.</p>
+      <span style="color: var(--gray); font-weight: 600;">
+        <i class="fas fa-parking"></i> 10 Parking Spaces
+      </span>
+    </div>
+  </section>
+  
+  <!-- Directions Section -->
+  <section class="directions-section" id="directionsSection">
+    <h2>How to Find Us</h2>
+    <p>Easy directions to reach our store from different locations in Tetouan.</p>
+    
+    <div class="directions-grid">
+      <div class="direction-card">
+        <h3><i class="fas fa-bus"></i> By Public Transport</h3>
+        <p>Take bus lines 10, 15, or 23 to the "Mohamed V Avenue" stop. Our store is just a 2-minute walk from the bus stop.</p>
+      </div>
+      
+      <div class="direction-card">
+        <h3><i class="fas fa-car"></i> By Car</h3>
+        <p>From the city center, follow signs to Avenue Mohamed V. We have parking available in front of the store.</p>
+      </div>
+      
+      <div class="direction-card">
+        <h3><i class="fas fa-walking"></i> Walking</h3>
+        <p>We're located just 10 minutes walk from Tetouan Medina. Follow Rue Moulay Abbas to Avenue Mohamed V.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section footer-logo">
+      <div class="logo">TTN</div>
+      <div class="tagline">Electronic Shop</div>
+      <p style="color: rgba(255,255,255,0.7); margin-top: 1rem; line-height: 1.6;">
+        Your trusted partner for all electronics needs since 2010.
+      </p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="location.html">Store Location</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Popular Services</h3>
+      <ul class="footer-links">
+        <li><a href="services.html#laptop-repair">Laptop Repair</a></li>
+        <li><a href="services.html#pc-installation">PC Installation</a></li>
+        <li><a href="services.html#printer-repair">Printer Repair</a></li>
+        <li><a href="services.html#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Our Location</h3>
+      <ul class="contact-info">
+        <li>
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Tetouan, Morocco</span>
+        </li>
+        <li>
+          <i class="fas fa-phone"></i>
+          <span>+212 600-123-456</span>
+        </li>
+        <li>
+          <i class="fas fa-envelope"></i>
+          <span>info@ttnelectronics.com</span>
+        </li>
+        <li>
+          <i class="fas fa-clock"></i>
+          <span id="footerHours">Mon-Fri: 9:00 AM - 8:00 PM</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="copyright">
+    <p>&copy; 2023 TTN Electronics. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Password Login Modal -->
+<div class="modal password-modal" id="passwordModal">
+  <div class="modal-content">
+    <h2>Admin Login</h2>
+    <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9rem;">
+      Enter admin password to access admin features.
+    </p>
+    <div class="password-input-container" style="position: relative; margin-bottom: 1.5rem;">
+      <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+      <button class="toggle-password" type="button" onclick="togglePasswordVisibility()">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+    <div class="modal-buttons">
+      <button class="btn-primary" onclick="adminLogin()">Login</button>
+      <button class="btn-secondary" onclick="closePasswordModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Hours Modal -->
+<div class="modal" id="editHoursModal">
+  <div class="modal-content">
+    <h2>Edit Working Hours</h2>
+    
+    <div id="hoursFormContainer">
+      <!-- Hours form fields will be generated here -->
+    </div>
+    
+    <div class="modal-buttons">
+      <button class="btn-primary" id="saveHoursBtn" onclick="saveHours()">
+        <span id="saveHoursBtnText">Save Hours</span>
+        <span class="loading" id="saveHoursLoading" style="display: none;"></span>
+      </button>
+      <button class="btn-secondary" onclick="closeHoursModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Global variables
+let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+let isAdmin = currentUser && currentUser.isAdmin === true;
+const ADMIN_PASSWORD = "admin123";
+
+// Data storage
+let hoursData = JSON.parse(localStorage.getItem("ttnHours")) || null;
+
+// Default hours data if not exists
+const defaultHours = [
+  { day: 'Monday', open: '09:00', close: '20:00', closed: false },
+  { day: 'Tuesday', open: '09:00', close: '20:00', closed: false },
+  { day: 'Wednesday', open: '09:00', close: '20:00', closed: false },
+  { day: 'Thursday', open: '09:00', close: '20:00', closed: false },
+  { day: 'Friday', open: '09:00', close: '20:00', closed: false },
+  { day: 'Saturday', open: '10:00', close: '18:00', closed: false },
+  { day: 'Sunday', open: '12:00', close: '17:00', closed: false }
+];
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  updateUserUI();
+  initializeData();
+  loadHours();
+  setupAnimationObservers();
+  updateOpenNowStatus();
+  updateFooterHours();
+  
+  // Add keyboard shortcut for login (Ctrl + /)
+  document.addEventListener('keydown', function(event) {
+    if (event.ctrlKey && event.key === '/') {
+      event.preventDefault();
+      if (!isAdmin) {
+        openPasswordModal();
+      }
+    }
+  });
+  
+  // Update open/closed status every minute
+  setInterval(updateOpenNowStatus, 60000);
+});
+
+// Initialize data if not exists
+function initializeData() {
+  if (!hoursData) {
+    hoursData = defaultHours;
+    localStorage.setItem("ttnHours", JSON.stringify(hoursData));
+  }
+}
+
+// Setup animation observers
+function setupAnimationObservers() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+  
+  // Observe elements
+  const elementsToObserve = [
+    'locationIntro',
+    'locationContainer', 
+    'contactInfoSection',
+    'directionsSection'
+  ];
+  
+  elementsToObserve.forEach(id => {
+    const element = document.getElementById(id);
+    if (element) observer.observe(element);
+  });
+}
+
+// Load hours
+function loadHours() {
+  const container = document.getElementById('hoursList');
+  if (!container) return;
+  
+  container.innerHTML = '';
+  
+  hoursData.forEach(hour => {
+    const hourElement = document.createElement('div');
+    hourElement.className = 'hour-item';
+    
+    if (hour.closed) {
+      hourElement.innerHTML = `
+        <div class="day">
+          <i class="far fa-calendar"></i>
+          <span>${hour.day}</span>
+        </div>
+        <div class="time closed">Closed</div>
+      `;
+    } else {
+      hourElement.innerHTML = `
+        <div class="day">
+          <i class="far fa-calendar"></i>
+          <span>${hour.day}</span>
+        </div>
+        <div class="time">${hour.open} - ${hour.close}</div>
+      `;
+    }
+    
+    container.appendChild(hourElement);
+  });
+  
+  // Update admin UI
+  const editHoursBtn = document.getElementById('editHoursBtn');
+  if (isAdmin) {
+    if (editHoursBtn) editHoursBtn.style.display = 'flex';
+  } else {
+    if (editHoursBtn) editHoursBtn.style.display = 'none';
+  }
+}
+
+// Update open/closed status
+function updateOpenNowStatus() {
+  const now = new Date();
+  const currentDay = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const currentTime = now.getHours() * 60 + now.getMinutes(); // Convert to minutes
+  
+  const todayHours = hoursData.find(h => h.day === currentDay);
+  const statusContainer = document.getElementById('openNowStatus');
+  
+  if (!statusContainer) return;
+  
+  if (!todayHours || todayHours.closed) {
+    statusContainer.innerHTML = '<div class="closed" style="padding: 0.8rem; border-radius: 10px; text-align: center; font-weight: 600;">We\'re closed today</div>';
+    return;
+  }
+  
+  // Convert opening and closing times to minutes
+  const [openHour, openMinute] = todayHours.open.split(':').map(Number);
+  const [closeHour, closeMinute] = todayHours.close.split(':').map(Number);
+  
+  const openingTime = openHour * 60 + openMinute;
+  const closingTime = closeHour * 60 + closeMinute;
+  
+  if (currentTime >= openingTime && currentTime <= closingTime) {
+    // Calculate closing time
+    const closeTime = new Date();
+    closeTime.setHours(closeHour, closeMinute, 0);
+    
+    // Format closing time
+    const closeTimeString = closeTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    
+    statusContainer.innerHTML = `
+      <div class="open-now-badge">
+        <i class="fas fa-door-open"></i>
+        <span>Open Now - Closes at ${closeTimeString}</span>
+      </div>
+    `;
+  } else if (currentTime < openingTime) {
+    // Calculate opening time
+    const openTime = new Date();
+    openTime.setHours(openHour, openMinute, 0);
+    
+    // Format opening time
+    const openTimeString = openTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    
+    statusContainer.innerHTML = `<div style="color: var(--gray); padding: 0.8rem; border-radius: 10px; text-align: center; font-weight: 600;">Opens at ${openTimeString}</div>`;
+  } else {
+    statusContainer.innerHTML = '<div style="color: var(--gray); padding: 0.8rem; border-radius: 10px; text-align: center; font-weight: 600;">Closed for today</div>';
+  }
+}
+
+// Update footer hours
+function updateFooterHours() {
+  const footerHours = document.getElementById('footerHours');
+  if (!footerHours) return;
+  
+  // Get Monday hours
+  const monday = hoursData.find(h => h.day === 'Monday');
+  const friday = hoursData.find(h => h.day === 'Friday');
+  
+  if (monday && !monday.closed && friday && !friday.closed) {
+    footerHours.textContent = `Mon-Fri: ${monday.open} - ${monday.close}`;
+  }
+}
+
+// Update user interface
+function updateUserUI() {
+  const userEmail = document.getElementById('userEmail');
+  const loginBtn = document.getElementById('loginBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const adminBadge = document.getElementById('adminBadge');
+  const editHoursBtn = document.getElementById('editHoursBtn');
+  
+  if (isAdmin) {
+    userEmail.textContent = 'Admin';
+    userEmail.style.display = 'inline';
+    loginBtn.style.display = 'none';
+    logoutBtn.style.display = 'inline';
+    adminBadge.style.display = 'inline';
+    if (editHoursBtn) editHoursBtn.style.display = 'flex';
+  } else {
+    userEmail.textContent = '';
+    userEmail.style.display = 'none';
+    loginBtn.style.display = 'none';
+    logoutBtn.style.display = 'none';
+    adminBadge.style.display = 'none';
+    if (editHoursBtn) editHoursBtn.style.display = 'none';
+  }
+}
+
+// Login functions
+function openPasswordModal() {
+  document.getElementById('passwordModal').classList.add('show');
+  document.getElementById('adminPassword').focus();
+}
+
+function closePasswordModal() {
+  document.getElementById('passwordModal').classList.remove('show');
+  document.getElementById('adminPassword').value = '';
+}
+
+function togglePasswordVisibility() {
+  const passwordInput = document.getElementById('adminPassword');
+  const toggleButton = document.querySelector('#passwordModal .toggle-password i');
+  
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    toggleButton.className = 'fas fa-eye-slash';
+  } else {
+    passwordInput.type = 'password';
+    toggleButton.className = 'fas fa-eye';
+  }
+}
+
+function adminLogin() {
+  const password = document.getElementById('adminPassword').value;
+  
+  if (!password) {
+    showNotification('Please enter the admin password', 'error');
+    return;
+  }
+  
+  if (password === ADMIN_PASSWORD) {
+    currentUser = { isAdmin: true };
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    isAdmin = true;
+    
+    closePasswordModal();
+    updateUserUI();
+    loadHours();
+    
+    showNotification('Admin access granted!', 'success');
+  } else {
+    showNotification('Incorrect password', 'error');
+  }
+}
+
+function logout() {
+  currentUser = null;
+  isAdmin = false;
+  localStorage.removeItem("currentUser");
+  updateUserUI();
+  loadHours();
+  showNotification('Logged out successfully', 'info');
+}
+
+// Hours Modal Functions
+function openHoursModal() {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  const container = document.getElementById('hoursFormContainer');
+  container.innerHTML = '';
+  
+  hoursData.forEach((hour, index) => {
+    const hourField = document.createElement('div');
+    hourField.className = 'hour-field';
+    hourField.style.marginBottom = '1.2rem';
+    hourField.style.padding = '1rem';
+    hourField.style.border = '1px solid #eee';
+    hourField.style.borderRadius = '10px';
+    hourField.style.backgroundColor = 'var(--light)';
+    
+    hourField.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="font-size: 1rem; color: var(--black); font-weight: 600;">${hour.day}</h3>
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+          <input type="checkbox" id="closed-${index}" ${hour.closed ? 'checked' : ''} onchange="toggleDayClosed(${index})">
+          <span>Closed</span>
+        </label>
+      </div>
+      
+      <div style="display: flex; gap: 1rem; ${hour.closed ? 'opacity: 0.5; pointer-events: none;' : ''}" id="time-fields-${index}">
+        <div style="flex: 1;">
+          <label style="display: block; margin-bottom: 0.3rem; font-size: 0.85rem;">Opening Time</label>
+          <input type="time" id="open-${index}" value="${hour.open}" style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+        <div style="flex: 1;">
+          <label style="display: block; margin-bottom: 0.3rem; font-size: 0.85rem;">Closing Time</label>
+          <input type="time" id="close-${index}" value="${hour.close}" style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+      </div>
+    `;
+    
+    container.appendChild(hourField);
+  });
+  
+  document.getElementById('editHoursModal').classList.add('show');
+}
+
+function toggleDayClosed(index) {
+  const timeFields = document.getElementById(`time-fields-${index}`);
+  const checkbox = document.getElementById(`closed-${index}`);
+  
+  if (checkbox.checked) {
+    timeFields.style.opacity = '0.5';
+    timeFields.style.pointerEvents = 'none';
+  } else {
+    timeFields.style.opacity = '1';
+    timeFields.style.pointerEvents = 'auto';
+  }
+}
+
+function closeHoursModal() {
+  document.getElementById('editHoursModal').classList.remove('show');
+}
+
+function saveHours() {
+  // Show loading state
+  const saveBtn = document.getElementById('saveHoursBtn');
+  const saveBtnText = document.getElementById('saveHoursBtnText');
+  const saveLoading = document.getElementById('saveHoursLoading');
+  saveBtn.disabled = true;
+  saveBtnText.style.display = 'none';
+  saveLoading.style.display = 'inline-block';
+  
+  setTimeout(() => {
+    // Collect all hours data
+    const newHoursData = [];
+    let hasError = false;
+    
+    hoursData.forEach((hour, index) => {
+      const closedCheckbox = document.getElementById(`closed-${index}`);
+      const closed = closedCheckbox.checked;
+      
+      let openTime = '09:00';
+      let closeTime = '17:00';
+      
+      if (!closed) {
+        const openInput = document.getElementById(`open-${index}`);
+        const closeInput = document.getElementById(`close-${index}`);
+        
+        if (!openInput.value || !closeInput.value) {
+          showNotification(`Please set times for ${hour.day}`, 'error');
+          hasError = true;
+          return;
+        }
+        
+        openTime = openInput.value;
+        closeTime = closeInput.value;
+        
+        // Validate times
+        const openHour = parseInt(openTime.split(':')[0]);
+        const closeHour = parseInt(closeTime.split(':')[0]);
+        
+        if (closeHour < openHour) {
+          showNotification(`Closing time must be after opening time for ${hour.day}`, 'error');
+          hasError = true;
+          return;
+        }
+      }
+      
+      newHoursData.push({
+        day: hour.day,
+        open: openTime,
+        close: closeTime,
+        closed: closed
+      });
+    });
+    
+    if (hasError) {
+      saveBtn.disabled = false;
+      saveBtnText.style.display = 'inline';
+      saveLoading.style.display = 'none';
+      return;
+    }
+    
+    // Save to localStorage
+    hoursData = newHoursData;
+    localStorage.setItem("ttnHours", JSON.stringify(hoursData));
+    
+    // Reload hours
+    loadHours();
+    updateOpenNowStatus();
+    updateFooterHours();
+    
+    // Close modal
+    closeHoursModal();
+    
+    // Show success message
+    showNotification('Working hours updated successfully!', 'success');
+    
+    // Reset button state
+    saveBtn.disabled = false;
+    saveBtnText.style.display = 'inline';
+    saveLoading.style.display = 'none';
+  }, 500);
+}
+
+// Notification system
+function showNotification(message, type = 'info') {
+  // Remove existing notification
+  const existing = document.querySelector('.notification');
+  if (existing) existing.remove();
+  
+  const notification = document.createElement('div');
+  notification.className = `notification ${type}`;
+  notification.innerHTML = `
+    <span>${message}</span>
+    <button onclick="this.parentElement.remove()">×</button>
+  `;
+  
+  document.body.appendChild(notification);
+  
+  // Auto-remove after 4 seconds
+  setTimeout(() => {
+    if (notification.parentElement) {
+      notification.style.animation = 'slideOutRight 0.3s ease';
+      setTimeout(() => notification.remove(), 300);
+    }
+  }, 4000);
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+  const modals = ['passwordModal', 'editHoursModal'];
+  modals.forEach(modalId => {
+    const modal = document.getElementById(modalId);
+    if (event.target === modal) {
+      switch(modalId) {
+        case 'passwordModal': closePasswordModal(); break;
+        case 'editHoursModal': closeHoursModal(); break;
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>

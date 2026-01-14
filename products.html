@@ -1,0 +1,4931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | TTN Electronics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --red: #E53935;
+  --black: #212121;
+  --gray: #757575;
+  --light: #F5F5F5;
+  --white: #fff;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --outline-color: rgba(0, 0, 0, 0.1);
+  --sidebar-width: 280px;
+}
+
+* { 
+  box-sizing: border-box; 
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--light);
+  color: var(--black);
+  transition: var(--transition);
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  font-weight: 900;
+  color: var(--red);
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.tagline {
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background: var(--light);
+  color: var(--red);
+}
+
+/* Login/Logout button */
+.login-btn, .logout-btn {
+  background: var(--light);
+  border: 1px solid #ddd;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.login-btn:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.logout-btn {
+  background: var(--gray);
+  color: white;
+  border: none;
+}
+
+.logout-btn:hover {
+  background: var(--black);
+}
+
+/* Admin badge */
+.admin-badge {
+  background: var(--red);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-container {
+  display: flex;
+  min-height: calc(100vh - 80px);
+}
+
+/* ===== SIDEBAR FILTERS ===== */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--white);
+  border-right: 1px solid #eee;
+  padding: 1.5rem;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+  transition: var(--transition);
+}
+
+/* Search Bar */
+.search-container {
+  margin-bottom: 2rem;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  background: var(--light);
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+}
+
+.search-bar::placeholder {
+  color: var(--gray);
+}
+
+.sidebar-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.sidebar h3 {
+  font-size: 1rem;
+  color: var(--black);
+  margin-bottom: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar h3 i {
+  color: var(--red);
+}
+
+/* Filter tags */
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-tag {
+  background: var(--light);
+  border: 1px solid #ddd;
+  padding: 0.5rem 0.8rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition);
+  color: var(--gray);
+}
+
+.filter-tag:hover {
+  background: rgba(229, 57, 53, 0.1);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.filter-tag.active {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* Used tag badge */
+.used-badge {
+  background: #FF9800;
+  color: white;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  z-index: 2;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* New Product badge */
+.new-badge {
+  background: #4CAF50;
+  color: white;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  z-index: 2;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* Touch Screen badge */
+.touch-badge {
+  background: #2196F3;
+  color: white;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  z-index: 2;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* Price range */
+.price-range {
+  margin-top: 1rem;
+}
+
+.price-input-group {
+  margin-bottom: 1rem;
+}
+
+.price-input-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--gray);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.price-input-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.apply-price {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.apply-price:hover {
+  background: #d32f2f;
+}
+
+/* Dynamic filters */
+.dynamic-filters {
+  display: none;
+}
+
+.dynamic-filters.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.filter-option {
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.filter-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.filter-option label {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--gray);
+  width: 100%;
+}
+
+.filter-option label:hover {
+  color: var(--black);
+}
+
+/* Clear filters button */
+.clear-filters {
+  background: var(--light);
+  color: var(--black);
+  border: 1px solid #ddd;
+  padding: 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: 100%;
+  margin-top: 1rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.clear-filters:hover {
+  background: #e0e0e0;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.page h1 {
+  margin-bottom: 1.5rem;
+  color: var(--black);
+  font-size: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Product count */
+.product-count {
+  font-size: 1rem;
+  color: var(--gray);
+  font-weight: 400;
+  margin-left: 1rem;
+}
+
+/* ===== ADD BUTTON ===== */
+.add-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--red);
+  color: white;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 10px 30px rgba(229, 57, 53, 0.3);
+  transition: var(--transition);
+  z-index: 100;
+  display: none;
+  letter-spacing: 0.5px;
+}
+
+.add-btn.show {
+  display: block;
+  animation: pulse 2s infinite;
+}
+
+.add-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 35px rgba(229, 57, 53, 0.4);
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  border: 3px solid var(--outline-color);
+  cursor: pointer; /* Added for clickable cards */
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  border-color: rgba(229, 57, 53, 0.3);
+}
+
+/* Image Carousel */
+.card-image-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-bottom: 1px solid #eee;
+  background: var(--light);
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.5s ease;
+}
+
+.image-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: var(--transition);
+  opacity: 0;
+}
+
+.card:hover .image-nav {
+  opacity: 1;
+}
+
+.image-nav:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.image-nav.prev {
+  left: 10px;
+}
+
+.image-nav.next {
+  right: 10px;
+}
+
+.image-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.card .info {
+  padding: 1.5rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--light);
+  color: var(--gray);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.discount-badge {
+  background: var(--red);
+  color: white;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  z-index: 2;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* STOCK INDICATION - UPDATED */
+.stock-indicator {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stock-indicator.in-stock {
+  color: #4CAF50;
+}
+
+.stock-indicator.low-stock {
+  color: #ff9800;
+}
+
+.stock-indicator.out-of-stock {
+  color: #f44336;
+}
+
+.card h3 {
+  color: var(--black);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card p {
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  min-height: 2.8em;
+}
+
+.card .specs {
+  color: var(--gray);
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.5;
+}
+
+.card .specs span {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.card .specs strong {
+  color: var(--black);
+  font-weight: 600;
+}
+
+.price-container {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.original-price {
+  color: var(--gray);
+  text-decoration: line-through;
+  font-size: 1rem;
+}
+
+.discounted-price {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.discounted-price .currency {
+  font-size: 1rem;
+  color: var(--gray);
+}
+
+/* PRICE AND STOCK ROW - NEW */
+.price-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: 100%;
+  margin-top: 1rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.whatsapp-btn:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .actions {
+  opacity: 1;
+}
+
+.actions.show {
+  opacity: 1;
+}
+
+.actions button {
+  border: none;
+  cursor: pointer;
+  background: none;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: var(--transition);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.actions button:hover {
+  background: var(--light);
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.actions button:nth-child(1):hover { color: #2196F3; } /* Edit - Blue */
+.actions button:nth-child(2):hover { color: var(--red); } /* Delete - Red */
+
+/* Action buttons */
+.actions .sell-btn {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: auto;
+  padding: 0.5rem 1rem;
+  background: rgba(229, 57, 53, 0.1);
+  border: 1px solid rgba(229, 57, 53, 0.2);
+}
+
+.actions .sell-btn:hover {
+  background: rgba(229, 57, 53, 0.2);
+  transform: translateY(-2px);
+}
+
+.actions .restock-btn {
+  color: #4CAF50;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: auto;
+  padding: 0.5rem 1rem;
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.actions .restock-btn:hover {
+  background: rgba(76, 175, 80, 0.2);
+  transform: translateY(-2px);
+}
+
+.actions.hidden {
+  display: none !important;
+}
+
+/* ===== SOLD/OUT OF STOCK ===== */
+.sold {
+  position: relative;
+  opacity: 0.8;
+}
+
+.sold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+  border-radius: 16px;
+}
+
+.sold::after {
+  content: "Out of Stock";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--red);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: fadeIn 0.5s ease;
+}
+
+.sold .price {
+  color: var(--gray);
+  text-decoration: line-through;
+}
+
+/* ===== BULK DELETE BUTTON ===== */
+.bulk-delete-btn {
+  background: var(--gray);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 2rem;
+  display: none;
+  transition: var(--transition);
+}
+
+.bulk-delete-btn.show {
+  display: inline-block;
+  animation: slideIn 0.5s ease;
+}
+
+.bulk-delete-btn:hover {
+  background: var(--red);
+  transform: translateY(-2px);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HISTORY MODAL ===== */
+.history-modal .modal-content {
+  max-width: 800px;
+  max-height: 80vh;
+}
+
+.history-container {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-top: 1rem;
+}
+
+.history-item {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.history-item.added .history-icon {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4CAF50;
+}
+
+.history-item.sold .history-icon {
+  background: rgba(229, 57, 53, 0.1);
+  color: var(--red);
+}
+
+.history-item.restocked .history-icon {
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196F3;
+}
+
+.history-item.deleted .history-icon {
+  background: rgba(158, 158, 158, 0.1);
+  color: #9E9E9E;
+}
+
+.history-details {
+  flex: 1;
+}
+
+.history-product {
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 0.3rem;
+}
+
+.history-action {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.history-time {
+  font-size: 0.8rem;
+  color: #9E9E9E;
+}
+
+.history-amount {
+  font-weight: 600;
+  color: var(--black);
+  font-size: 0.9rem;
+}
+
+.clear-history-btn {
+  background: var(--light);
+  color: var(--black);
+  border: 1px solid #ddd;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 1rem;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.clear-history-btn:hover {
+  background: #e0e0e0;
+}
+
+/* History button in header */
+.history-btn {
+  background: var(--light);
+  border: 1px solid #ddd;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: none;
+  margin-left: auto; /* Push to right side */
+}
+
+.history-btn:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* ===== MODALS ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+  margin-bottom: 1.5rem;
+  color: var(--black);
+  font-size: 1.8rem;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+}
+
+/* ===== IMAGE UPLOAD MULTIPLE ===== */
+.multi-image-upload-container {
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.multi-image-upload-container:hover {
+  border-color: var(--red);
+  background: rgba(229, 57, 53, 0.05);
+}
+
+.multi-image-upload-container.drag-over {
+  border-color: var(--red);
+  background: rgba(229, 57, 53, 0.1);
+}
+
+#imagePreviews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+.image-preview-item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #ddd;
+}
+
+.image-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-image-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: var(--red);
+  color: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== DISCOUNT INPUT ===== */
+.discount-input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.discount-input-container input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.discount-indicator {
+  font-size: 0.85rem;
+  color: var(--gray);
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.discount-indicator.active {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ===== DYNAMIC SPECS SECTION ===== */
+.specs-section {
+  background: var(--light);
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.specs-section h3 {
+  margin-bottom: 1rem;
+  color: var(--black);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.specs-grid.full-width {
+  grid-template-columns: 1fr;
+}
+
+/* ===== MULTI SELECT FOR STORAGE ===== */
+.multi-select-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.multi-select-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.multi-select-item select,
+.multi-select-item input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.add-more-btn {
+  background: var(--light);
+  color: var(--black);
+  border: 1px dashed #ddd;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.add-more-btn:hover {
+  background: #e0e0e0;
+  border-color: var(--red);
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--red);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.remove-btn:hover {
+  background: rgba(229, 57, 53, 0.1);
+}
+
+/* ===== GPU SELECTION ===== */
+.gpu-selection {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  margin-bottom: 1rem;
+}
+
+.gpu-selection h4 {
+  margin-bottom: 0.8rem;
+  color: var(--black);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.gpu-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.gpu-option select {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* ===== PRICE INPUT ===== */
+.price-input-container {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.price-input-container input {
+  padding-left: 3.5rem;
+}
+
+.price-input-container .currency-prefix {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+  font-weight: 600;
+}
+
+/* ===== STOCK INPUT ===== */
+.stock-input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.stock-input-container input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.stock-indicator {
+  font-size: 0.85rem;
+  color: var(--gray);
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.stock-indicator.in-stock {
+  color: #4CAF50;
+}
+
+.stock-indicator.low-stock {
+  color: #ff9800;
+}
+
+.stock-indicator.out-of-stock {
+  color: #f44336;
+}
+
+/* ===== CONDITION SELECTION ===== */
+.condition-selection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.condition-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.condition-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+}
+
+.condition-option label {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--black);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(229, 57, 53, 0.3);
+}
+
+.btn-secondary {
+  background: var(--light);
+  color: var(--black);
+  border: none;
+  padding: 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 0.8rem;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+/* ===== RESTOCK MODAL ===== */
+.restock-modal .modal-content {
+  max-width: 400px;
+}
+
+.restock-amount {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--black);
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.restock-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.restock-buttons button {
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  background: var(--light);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.restock-buttons button:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.restock-buttons button.active {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* ===== LOGIN STATUS ===== */
+.user-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.user-email {
+  font-weight: 600;
+  color: var(--black);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== NOTIFICATIONS ===== */
+.notification {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 2000;
+  animation: slideInRight 0.3s ease;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.notification.success {
+  background: #4CAF50;
+}
+
+.notification.error {
+  background: #f44336;
+}
+
+.notification.info {
+  background: #2196F3;
+}
+
+.notification.warning {
+  background: #ff9800;
+}
+
+.notification button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.notification button:hover {
+  opacity: 1;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+/* ===== PASSWORD MODAL ===== */
+.password-modal .modal-content {
+  max-width: 400px;
+}
+
+.password-input-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gray);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .main-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 1rem;
+  }
+  
+  .sidebar-section {
+    margin-bottom: 1.5rem;
+  }
+  
+  .page-content {
+    padding: 1.5rem;
+  }
+  
+  .add-btn {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .notification {
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    min-width: 280px;
+    max-width: 90%;
+  }
+  
+  @keyframes slideInRight {
+    from { transform: translate(-50%, 20px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+  }
+  
+  @keyframes slideOutRight {
+    from { transform: translate(-50%, 0); opacity: 1; }
+    to { transform: translate(-50%, 20px); opacity: 0; }
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  nav {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .page-content {
+    padding: 1rem;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  
+  .add-btn {
+    padding: 0.8rem 1.5rem;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.9rem;
+  }
+  
+  .user-status {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .user-email {
+    max-width: 150px;
+  }
+  
+  .modal-content {
+    padding: 1.5rem;
+    margin: 1rem;
+    max-height: 85vh;
+  }
+  
+  .stock-input-container,
+  .discount-input-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .stock-indicator,
+  .discount-indicator {
+    min-width: auto;
+  }
+  
+  .actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .actions .sell-btn,
+  .actions .restock-btn {
+    order: -1;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .image-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .restock-buttons {
+    grid-template-columns: 1fr;
+  }
+  
+  .history-item {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .history-amount {
+    align-self: flex-start;
+  }
+  
+  .card-image-container {
+    height: 200px;
+  }
+  
+  .image-nav {
+    opacity: 0.7;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  
+  .price-stock-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .history-btn {
+    margin-left: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <div class="logo">TTN</div>
+    <div class="tagline">Electronic Shop</div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="location.html">Location</a>
+  </nav>
+  
+  <!-- User status area - MOVED TO RIGHT SIDE -->
+  <div class="user-status" id="userStatus">
+    <!-- History button for admin -->
+    <button class="history-btn" id="historyBtn" onclick="openHistoryModal()" style="display: none;">
+      <i class="fas fa-history"></i> History
+    </button>
+    
+    <span id="userEmail"></span>
+    <span class="admin-badge" id="adminBadge" style="display: none;">Admin</span>
+    <button class="login-btn" id="loginBtn" onclick="openPasswordModal()">Login</button>
+    <button class="logout-btn" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+  </div>
+</header>
+
+<!-- Add Button in bottom right -->
+<button class="add-btn" id="addBtn" onclick="openProductModal()">
+  <i class="fas fa-plus"></i> Add Product
+</button>
+
+<div class="main-container">
+  <!-- Sidebar Filters -->
+  <aside class="sidebar">
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" class="search-bar" id="searchBar" placeholder="Search products (name, model, brand, etc.)">
+    </div>
+    
+    <div class="sidebar-section">
+      <h3><i class="fas fa-filter"></i> Categories</h3>
+      <div class="filter-tags" id="categoryFilters">
+        <button class="filter-tag active" onclick="filterByCategory('all')">All Products</button>
+        <button class="filter-tag" onclick="filterByCategory('laptop')">Laptops</button>
+        <button class="filter-tag" onclick="filterByCategory('desktop')">Desktops</button>
+        <button class="filter-tag" onclick="filterByCategory('printer')">Printers</button>
+        <button class="filter-tag" onclick="filterByCategory('camera')">Cameras</button>
+        <button class="filter-tag" onclick="filterByCategory('accessories')">Accessories</button>
+        <button class="filter-tag" onclick="filterByCategory('switch')">Switches</button>
+        <button class="filter-tag" onclick="filterByCategory('monitor')">Monitors</button>
+        <button class="filter-tag" onclick="filterByCategory('software')">Software</button>
+        <!-- NEW CATEGORIES ADDED -->
+        <button class="filter-tag" onclick="filterByCategory('tablet')">Tablets</button>
+        <button class="filter-tag" onclick="filterByCategory('allinone')">All-in-One Computers</button>
+        <button class="filter-tag" onclick="filterByCategory('minidesktop')">Mini Desktops</button>
+      </div>
+    </div>
+    
+    <div class="sidebar-section">
+      <h3><i class="fas fa-tag"></i> Brands</h3>
+      <div class="filter-tags" id="brandFilters">
+        <!-- Brands will be dynamically loaded -->
+      </div>
+    </div>
+    
+    <div class="sidebar-section">
+      <h3><i class="fas fa-sliders-h"></i> Price Range</h3>
+      <div class="price-range">
+        <div class="price-input-group">
+          <label for="minPrice">Min Price (MAD)</label>
+          <input type="number" id="minPrice" placeholder="0" min="0">
+        </div>
+        <div class="price-input-group">
+          <label for="maxPrice">Max Price (MAD)</label>
+          <input type="number" id="maxPrice" placeholder="10000" min="0">
+        </div>
+        <button class="apply-price" onclick="applyPriceFilter()">Apply Price Filter</button>
+      </div>
+    </div>
+    
+    <!-- Dynamic Filters -->
+    <div class="sidebar-section">
+      <div id="dynamicFilters">
+        <!-- Dynamic filters will be loaded based on category -->
+      </div>
+    </div>
+    
+    <button class="clear-filters" onclick="clearAllFilters()">
+      <i class="fas fa-times"></i> Clear All Filters
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <h1>Store Products
+      <span class="product-count" id="productCount">0 products</span>
+      <button class="bulk-delete-btn" id="bulkDeleteBtn" onclick="deleteOutOfStock()">
+        Delete Out of Stock
+      </button>
+    </h1>
+    
+    <div class="grid" id="productGrid">
+      <!-- Products will be loaded here -->
+    </div>
+  </main>
+</div>
+
+<!-- Password Login Modal -->
+<div class="modal password-modal" id="passwordModal">
+  <div class="modal-content">
+    <h2>Admin Login</h2>
+    <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9rem;">
+      Enter admin password to access admin features.
+    </p>
+    <div class="password-input-container">
+      <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+      <button class="toggle-password" type="button" onclick="togglePasswordVisibility()">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+    <button class="btn-primary" onclick="adminLogin()">Login</button>
+    <button class="btn-secondary" onclick="closePasswordModal()">Cancel</button>
+    <p style="color: var(--gray); margin-top: 1rem; font-size: 0.8rem; text-align: center;">
+      Press Ctrl+/ to show login
+    </p>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <h2 id="modalTitle">Add New Product</h2>
+    
+    <!-- Multiple Image Upload -->
+    <div class="multi-image-upload-container" id="multiImageUploadContainer" 
+         onclick="document.getElementById('multiImageInput').click()"
+         ondragover="handleDragOverMulti(event)"
+         ondragleave="handleDragLeaveMulti(event)"
+         ondrop="handleDropMulti(event)">
+      <span style="color: var(--gray);">
+        <i class="fas fa-images"></i> Click or drag to upload product images (Multiple)
+      </span>
+      <input type="file" id="multiImageInput" accept="image/*" style="display: none;" 
+             multiple onchange="handleMultiImageUpload(event)">
+      <div id="imagePreviews">
+        <!-- Image previews will be added here -->
+      </div>
+    </div>
+    
+    <label for="title">Product Title *</label>
+    <input type="text" id="title" placeholder="e.g., Dell Latitude 5410 Laptop" required>
+    
+    <label for="brand">Brand *</label>
+    <select id="brand" required>
+      <option value="">Select Brand</option>
+      <option value="Dell">Dell</option>
+      <option value="HP">HP</option>
+      <option value="Lenovo">Lenovo</option>
+      <option value="Apple">Apple</option>
+      <option value="Asus">Asus</option>
+      <option value="Acer">Acer</option>
+      <option value="MSI">MSI</option>
+      <option value="Microsoft">Microsoft</option>
+      <option value="Samsung">Samsung</option>
+      <option value="Canon">Canon</option>
+      <option value="Epson">Epson</option>
+      <option value="Brother">Brother</option>
+      <option value="Logitech">Logitech</option>
+      <option value="Cisco">Cisco</option>
+      <option value="TP-Link">TP-Link</option>
+      <option value="Philips">Philips</option>
+      <option value="Sony">Sony</option>
+      <option value="LG">LG</option>
+      <!-- NEW BRANDS FOR TABLETS AND ALL-IN-ONES -->
+      <option value="Huawei">Huawei</option>
+      <option value="Xiaomi">Xiaomi</option>
+      <option value="Google">Google</option>
+      <option value="Amazon">Amazon</option>
+      <option value="Other">Other</option>
+    </select>
+    
+    <label for="cat">Category *</label>
+    <select id="cat" required onchange="updateSpecsForm()">
+      <option value="">Select Category</option>
+      <option value="laptop">Laptop</option>
+      <option value="printer">Printer</option>
+      <option value="desktop">Desktop</option>
+      <option value="camera">Camera</option>
+      <option value="accessories">Accessories</option>
+      <option value="switch">Switch</option>
+      <option value="monitor">Monitor</option>
+      <option value="software">Software</option>
+      <!-- NEW CATEGORIES ADDED -->
+      <option value="tablet">Tablet</option>
+      <option value="allinone">All-in-One Computer</option>
+      <option value="minidesktop">Mini Desktop</option>
+    </select>
+    
+    <!-- Condition Selection - UPDATED -->
+    <div class="condition-selection">
+      <div class="condition-option">
+        <input type="radio" id="conditionNew" name="condition" value="new" checked>
+        <label for="conditionNew">New</label>
+      </div>
+      <div class="condition-option">
+        <input type="radio" id="conditionLikeNew" name="condition" value="like-new">
+        <label for="conditionLikeNew">Like New</label>
+      </div>
+      <div class="condition-option">
+        <input type="radio" id="conditionModeratelyUsed" name="condition" value="moderately-used">
+        <label for="conditionModeratelyUsed">Moderately Used</label>
+      </div>
+    </div>
+    
+    <!-- Dynamic Specifications Section -->
+    <div class="specs-section" id="specsSection" style="display: none;">
+      <h3>Specifications</h3>
+      <div id="dynamicSpecs">
+        <!-- Dynamic content will be inserted here -->
+      </div>
+    </div>
+    
+    <!-- Custom Specifications Section for ALL Categories -->
+    <div class="specs-section" id="customSpecsSection" style="margin-top: 1rem;">
+      <h3><i class="fas fa-edit"></i> Additional Specifications (Custom Text)</h3>
+      <div id="customSpecsContainer">
+        <div class="custom-spec-item">
+          <div class="custom-spec-input-group">
+            <input type="text" class="custom-spec-label" placeholder="Label (e.g., Warranty)" style="margin-bottom: 0.5rem;">
+            <input type="text" class="custom-spec-value" placeholder="Value (e.g., 2 Years)" style="margin-bottom: 0.5rem;">
+            <button type="button" class="remove-custom-spec-btn" onclick="removeCustomSpec(this)">×</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="add-more-btn" onclick="addCustomSpec()">
+        <i class="fas fa-plus"></i> Add Custom Specification
+      </button>
+    </div>
+    
+    <label for="price">Price *</label>
+    <div class="price-input-container">
+      <span class="currency-prefix">MAD</span>
+      <input type="number" id="price" placeholder="2999" min="0" step="0.01" required oninput="updateDiscountPrice()">
+    </div>
+    
+    <label for="discount">Discount Percentage (0-100)</label>
+    <div class="discount-input-container">
+      <input type="number" id="discount" placeholder="0" min="0" max="100" step="1" oninput="updateDiscountPrice()">
+      <span class="discount-indicator" id="discountIndicator">No Discount</span>
+    </div>
+    
+    <label for="stock">Initial Stock Quantity *</label>
+    <div class="stock-input-container">
+      <input type="number" id="stock" placeholder="10" min="0" required>
+      <span class="stock-indicator" id="stockIndicator">In Stock</span>
+    </div>
+    
+    <button class="btn-primary" onclick="saveProduct()" id="saveBtn">Save Product</button>
+    <button class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- Restock Modal -->
+<div class="modal restock-modal" id="restockModal">
+  <div class="modal-content">
+    <h2>Restock Product</h2>
+    <p id="restockProductName" style="color: var(--black); font-weight: 600; text-align: center;"></p>
+    <p style="color: var(--gray); text-align: center; margin-bottom: 1rem;">
+      Current Stock: <span id="currentStock" style="font-weight: 600;">0</span>
+    </p>
+    
+    <div class="restock-amount" id="restockAmount">+10</div>
+    
+    <div class="restock-buttons">
+      <button onclick="setRestockAmount(1)">+1</button>
+      <button onclick="setRestockAmount(5)">+5</button>
+      <button onclick="setRestockAmount(10)" class="active">+10</button>
+      <button onclick="setRestockAmount(20)">+20</button>
+      <button onclick="setRestockAmount(50)">+50</button>
+      <button onclick="setRestockAmount(100)">+100</button>
+    </div>
+    
+    <input type="number" id="customRestockAmount" placeholder="Or enter custom amount" min="1" oninput="setCustomRestockAmount()">
+    
+    <button class="btn-primary" onclick="confirmRestock()">Restock</button>
+    <button class="btn-secondary" onclick="closeRestockModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- History Modal -->
+<div class="modal history-modal" id="historyModal">
+  <div class="modal-content">
+    <h2>Activity History</h2>
+    <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9rem;">
+      Track all product activities including sales, additions, restocks, and deletions.
+    </p>
+    
+    <div class="history-container" id="historyContainer">
+      <!-- History items will be loaded here -->
+    </div>
+    
+    <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+    <button class="btn-secondary" onclick="closeHistoryModal()">Close</button>
+  </div>
+</div>
+
+<script>
+// Global Variables
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let history = JSON.parse(localStorage.getItem("productHistory")) || [];
+let editIndex = null;
+let uploadedImages = [];
+let storageItems = 1;
+let currentRestockIndex = null;
+let restockAmount = 10;
+let currentImageFit = 'contain';
+let currentCategoryFilter = 'all';
+let currentBrandFilter = 'all';
+let priceFilter = { min: null, max: null };
+let dynamicFilters = {};
+let currentProductImages = {};
+let selectedStorageTypes = [];
+let selectedGPUType = ''; // 'integrated', 'dedicated', or 'dual'
+let selectedGPUBrand = '';
+let touchScreenFilter = ''; // 'touch' or 'normal' or ''
+let searchQuery = '';
+
+// Admin password
+const ADMIN_PASSWORD = "admin123";
+
+// Check if user is logged in
+let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+let isAdmin = currentUser && currentUser.isAdmin === true;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  updateUserUI();
+  loadBrandFilters();
+  render();
+  
+  // Add stock quantity change listener
+  document.getElementById('stock')?.addEventListener('input', updateStockIndicator);
+  
+  // Add category change listener
+  document.getElementById('cat')?.addEventListener('change', updateSpecsForm);
+  
+  // Add discount change listener
+  document.getElementById('discount')?.addEventListener('input', updateDiscountPrice);
+  
+  // Add search bar listener
+  const searchBar = document.getElementById('searchBar');
+  if (searchBar) {
+    searchBar.addEventListener('input', function() {
+      searchQuery = this.value.toLowerCase().trim();
+      render();
+    });
+  }
+  
+  // Add keyboard shortcut for login (Ctrl + /)
+  document.addEventListener('keydown', function(event) {
+    if (event.ctrlKey && event.key === '/') {
+      event.preventDefault();
+      if (!isAdmin) {
+        openPasswordModal();
+      }
+    }
+  });
+  
+  // Hide login button initially (only shown with keyboard shortcut)
+  document.getElementById('loginBtn').style.display = 'none';
+});
+
+// Load brand filters from existing products
+function loadBrandFilters() {
+  const brands = new Set();
+  products.forEach(product => {
+    if (product.brand) {
+      brands.add(product.brand);
+    }
+  });
+  
+  const brandFiltersContainer = document.getElementById('brandFilters');
+  let html = '<button class="filter-tag active" onclick="filterByBrand(\'all\')">All Brands</button>';
+  
+  // Add common electronic brands
+  const commonBrands = ['Dell', 'HP', 'Lenovo', 'Apple', 'Asus', 'Acer', 'MSI', 'Microsoft', 'Samsung', 
+                        'Canon', 'Epson', 'Brother', 'Logitech', 'Cisco', 'TP-Link', 'Philips', 'Sony', 'LG',
+                        'Huawei', 'Xiaomi', 'Google', 'Amazon'];
+  
+  commonBrands.forEach(brand => {
+    html += `<button class="filter-tag" onclick="filterByBrand('${brand}')">${brand}</button>`;
+  });
+  
+  // Add any other brands from products
+  Array.from(brands).sort().forEach(brand => {
+    if (!commonBrands.includes(brand)) {
+      html += `<button class="filter-tag" onclick="filterByBrand('${brand}')">${brand}</button>`;
+    }
+  });
+  
+  brandFiltersContainer.innerHTML = html;
+}
+
+// Update stock indicator based on quantity
+function updateStockIndicator() {
+  const stockInput = document.getElementById('stock');
+  const stockIndicator = document.getElementById('stockIndicator');
+  
+  if (!stockInput || !stockIndicator) return;
+  
+  const stock = parseInt(stockInput.value) || 0;
+  
+  if (stock === 0) {
+    stockIndicator.textContent = "Out of Stock";
+    stockIndicator.className = "stock-indicator out-of-stock";
+  } else if (stock <= 5) {
+    stockIndicator.textContent = "Low Stock";
+    stockIndicator.className = "stock-indicator low-stock";
+  } else {
+    stockIndicator.textContent = "In Stock";
+    stockIndicator.className = "stock-indicator in-stock";
+  }
+}
+
+// Update discount price display
+function updateDiscountPrice() {
+  const priceInput = document.getElementById('price');
+  const discountInput = document.getElementById('discount');
+  const discountIndicator = document.getElementById('discountIndicator');
+  
+  if (!priceInput || !discountInput || !discountIndicator) return;
+  
+  const price = parseFloat(priceInput.value) || 0;
+  const discount = parseFloat(discountInput.value) || 0;
+  
+  if (discount > 0 && discount <= 100) {
+    const discountedPrice = price * (1 - discount / 100);
+    discountIndicator.textContent = `-${discount}% = MAD ${discountedPrice.toFixed(2)}`;
+    discountIndicator.className = "discount-indicator active";
+  } else {
+    discountIndicator.textContent = "No Discount";
+    discountIndicator.className = "discount-indicator";
+  }
+}
+
+// Update specifications form based on category - MODIFIED to keep specs open when editing
+function updateSpecsForm() {
+  const category = document.getElementById('cat').value;
+  const specsSection = document.getElementById('specsSection');
+  const dynamicSpecs = document.getElementById('dynamicSpecs');
+  
+  // Only hide specs section if we're NOT editing and category is empty
+  if (editIndex === null && !category) {
+    specsSection.style.display = 'none';
+    updateDynamicFilters('');
+    return;
+  }
+  
+  // If we're editing and category exists, keep specs open
+  if (category) {
+    specsSection.style.display = 'block';
+    
+    if (category === 'laptop') {
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="processor">Processor</label>
+            <select id="processor">
+              <option value="">Select Processor (Optional)</option>
+              <option value="Intel Core i3">Intel Core i3</option>
+              <option value="Intel Core i5">Intel Core i5</option>
+              <option value="Intel Core i7">Intel Core i7</option>
+              <option value="Intel Core i9">Intel Core i9</option>
+              <option value="AMD Ryzen 3">AMD Ryzen 3</option>
+              <option value="AMD Ryzen 5">AMD Ryzen 5</option>
+              <option value="AMD Ryzen 7">AMD Ryzen 7</option>
+              <option value="AMD Ryzen 9">AMD Ryzen 9</option>
+              <option value="Custom">Custom (Enter below)</option>
+            </select>
+            <input type="text" id="processorCustom" placeholder="Or enter custom processor" style="margin-top: 0.5rem; display: none;">
+          </div>
+          <div>
+            <label for="generation">Generation</label>
+            <select id="generation">
+              <option value="">Select Generation (Optional)</option>
+              <option value="4th">4th Gen</option>
+              <option value="5th">5th Gen</option>
+              <option value="6th">6th Gen</option>
+              <option value="7th">7th Gen</option>
+              <option value="8th">8th Gen</option>
+              <option value="9th">9th Gen</option>
+              <option value="10th">10th Gen</option>
+              <option value="11th">11th Gen</option>
+              <option value="12th">12th Gen</option>
+              <option value="13th">13th Gen</option>
+              <option value="Custom">Custom (Enter below)</option>
+            </select>
+            <input type="text" id="generationCustom" placeholder="Or enter custom generation" style="margin-top: 0.5rem; display: none;">
+          </div>
+          <div>
+            <label for="ramType">RAM Type</label>
+            <select id="ramType">
+              <option value="">Select RAM Type (Optional)</option>
+              <option value="DDR3">DDR3</option>
+              <option value="DDR4">DDR4</option>
+              <option value="DDR5">DDR5</option>
+              <option value="Custom">Custom (Enter below)</option>
+            </select>
+            <input type="text" id="ramTypeCustom" placeholder="Or enter custom RAM type" style="margin-top: 0.5rem; display: none;">
+          </div>
+          <div>
+            <label for="ramSize">RAM Size</label>
+            <input type="text" id="ramSize" placeholder="e.g., 8 GB, 16 GB, 32 GB (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid full-width">
+          <div class="multi-select-container">
+            <label>Storage Configuration (Optional)</label>
+            <div id="storageContainer">
+              <div class="multi-select-item" id="storageItem1">
+                <input type="text" class="storageTypeCustom" placeholder="Storage Type (e.g., SSD)">
+                <input type="text" class="storageSizeCustom" placeholder="Size (e.g., 256 GB)">
+              </div>
+            </div>
+            <button type="button" class="add-more-btn" onclick="addStorageItem()">
+              <span>+</span> Add Another Storage
+            </button>
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="batteryLife">Battery Life</label>
+            <input type="text" id="batteryLife" placeholder="e.g., Up to 8 hours (Optional)">
+          </div>
+          <div>
+            <label for="screenSize">Screen Size</label>
+            <input type="text" id="screenSize" placeholder="e.g., 14\", 15.6\" (Optional)">
+          </div>
+          <div>
+            <label for="screenQuality">Screen Quality</label>
+            <input type="text" id="screenQuality" placeholder="e.g., Full HD, 4K (Optional)">
+          </div>
+          <div>
+            <label for="refreshRateLaptop">Refresh Rate</label>
+            <input type="text" id="refreshRateLaptop" placeholder="e.g., 60 Hz, 144 Hz (Optional)">
+          </div>
+          <div>
+            <label for="touchScreen">Touch Screen</label>
+            <input type="text" id="touchScreen" placeholder="e.g., Touch Screen, Normal (Optional)">
+          </div>
+        </div>
+        <div class="gpu-selection">
+          <h4>Graphics Processing Unit (GPU) (Optional)</h4>
+          <div class="gpu-option">
+            <label for="integratedGPU">Integrated/Standard GPU</label>
+            <input type="text" id="integratedGPU" placeholder="e.g., Intel UHD Graphics">
+          </div>
+          <div class="gpu-option">
+            <label for="dedicatedGPU">Dedicated/Added GPU</label>
+            <input type="text" id="dedicatedGPU" placeholder="e.g., NVIDIA GeForce RTX 3050">
+          </div>
+        </div>
+      `;
+      
+      // Add event listeners for custom inputs
+      setTimeout(() => {
+        document.getElementById('processor')?.addEventListener('change', function() {
+          const customField = document.getElementById('processorCustom');
+          if (customField) customField.style.display = this.value === 'Custom' ? 'block' : 'none';
+        });
+        document.getElementById('generation')?.addEventListener('change', function() {
+          const customField = document.getElementById('generationCustom');
+          if (customField) customField.style.display = this.value === 'Custom' ? 'block' : 'none';
+        });
+        document.getElementById('ramType')?.addEventListener('change', function() {
+          const customField = document.getElementById('ramTypeCustom');
+          if (customField) customField.style.display = this.value === 'Custom' ? 'block' : 'none';
+        });
+      }, 100);
+      
+      // Load dynamic filters for laptops
+      updateDynamicFilters('laptop');
+      
+    } else if (category === 'desktop') {
+      specsSection.style.display = 'block';
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="processor">Processor</label>
+            <input type="text" id="processor" placeholder="e.g., Intel Core i5, AMD Ryzen 7 (Optional)">
+          </div>
+          <div>
+            <label for="generation">Generation</label>
+            <input type="text" id="generation" placeholder="e.g., 10th Gen, 12th Gen (Optional)">
+          </div>
+          <div>
+            <label for="ramType">RAM Type</label>
+            <input type="text" id="ramType" placeholder="e.g., DDR4, DDR5 (Optional)">
+          </div>
+          <div>
+            <label for="ramSize">RAM Size</label>
+            <input type="text" id="ramSize" placeholder="e.g., 16 GB, 32 GB (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid full-width">
+          <div class="multi-select-container">
+            <label>Storage Configuration (Optional)</label>
+            <div id="storageContainer">
+              <div class="multi-select-item" id="storageItem1">
+                <input type="text" class="storageTypeCustom" placeholder="Storage Type (e.g., SSD)">
+                <input type="text" class="storageSizeCustom" placeholder="Size (e.g., 1 TB)">
+              </div>
+            </div>
+            <button type="button" class="add-more-btn" onclick="addStorageItem()">
+              <span>+</span> Add Another Storage
+            </button>
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="gpu">Graphics Card</label>
+            <input type="text" id="gpu" placeholder="e.g., NVIDIA RTX 3060 (Optional)">
+          </div>
+          <div>
+            <label for="psu">Power Supply</label>
+            <input type="text" id="psu" placeholder="e.g., 750W (Optional)">
+          </div>
+          <div>
+            <label for="caseSize">Case Size</label>
+            <input type="text" id="caseSize" placeholder="e.g., Mid Tower (Optional)">
+          </div>
+        </div>
+      `;
+      
+      // Load dynamic filters for desktops
+      updateDynamicFilters('desktop');
+      
+    } else if (category === 'printer') {
+      specsSection.style.display = 'block';
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="printerType">Printer Type</label>
+            <input type="text" id="printerType" placeholder="e.g., Laser, Inkjet (Optional)">
+          </div>
+          <div>
+            <label for="printTechnology">Print Technology</label>
+            <input type="text" id="printTechnology" placeholder="e.g., Color, Monochrome (Optional)">
+          </div>
+          <div>
+            <label for="printSpeed">Print Speed</label>
+            <input type="text" id="printSpeed" placeholder="e.g., 30 ppm (Optional)">
+          </div>
+          <div>
+            <label for="paperSize">Paper Size</label>
+            <input type="text" id="paperSize" placeholder="e.g., A4, Legal (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="connectivity">Connectivity</label>
+            <input type="text" id="connectivity" placeholder="e.g., Wi-Fi, USB (Optional)">
+          </div>
+          <div>
+            <label for="duplex">Duplex Printing</label>
+            <input type="text" id="duplex" placeholder="e.g., Yes, Auto (Optional)">
+          </div>
+          <div>
+            <label for="inkType">Ink/Toner Type</label>
+            <input type="text" id="inkType" placeholder="e.g., Cartridge, Toner (Optional)">
+          </div>
+          <div>
+            <label for="resolution">Resolution</label>
+            <input type="text" id="resolution" placeholder="e.g., 1200x1200 dpi (Optional)">
+          </div>
+        </div>
+      `;
+      
+      // Load dynamic filters for printers
+      updateDynamicFilters('printer');
+      
+    } else if (category === 'monitor') {
+      specsSection.style.display = 'block';
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="screenSizeMonitor">Screen Size</label>
+            <input type="text" id="screenSizeMonitor" placeholder="e.g., 27\", 32\" (Optional)">
+          </div>
+          <div>
+            <label for="screenQualityMonitor">Screen Quality</label>
+            <input type="text" id="screenQualityMonitor" placeholder="e.g., 4K, 2K (Optional)">
+          </div>
+          <div>
+            <label for="refreshRateMonitor">Refresh Rate</label>
+            <input type="text" id="refreshRateMonitor" placeholder="e.g., 144 Hz (Optional)">
+          </div>
+          <div>
+            <label for="panelType">Panel Type</label>
+            <input type="text" id="panelType" placeholder="e.g., IPS, OLED (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="responseTime">Response Time</label>
+            <input type="text" id="responseTime" placeholder="e.g., 1 ms (Optional)">
+          </div>
+          <div>
+            <label for="curved">Curved Screen</label>
+            <input type="text" id="curved" placeholder="e.g., Yes, No (Optional)">
+          </div>
+          <div>
+            <label for="hdr">HDR Support</label>
+            <input type="text" id="hdr" placeholder="e.g., HDR10, HDR400 (Optional)">
+          </div>
+          <div>
+            <label for="connectivityMonitor">Connectivity</label>
+            <input type="text" id="connectivityMonitor" placeholder="e.g., HDMI, DisplayPort (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="aspectRatio">Aspect Ratio</label>
+            <input type="text" id="aspectRatio" placeholder="e.g., 16:9, 21:9 (Optional)">
+          </div>
+          <div>
+            <label for="syncTechnology">Sync Technology</label>
+            <input type="text" id="syncTechnology" placeholder="e.g., FreeSync, G-Sync (Optional)">
+          </div>
+        </div>
+      `;
+      
+      // Load dynamic filters for monitors
+      updateDynamicFilters('monitor');
+      
+    } else if (category === 'tablet') {
+      specsSection.style.display = 'block';
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="tabletProcessor">Processor</label>
+            <input type="text" id="tabletProcessor" placeholder="e.g., Apple A-series, Snapdragon (Optional)">
+          </div>
+          <div>
+            <label for="tabletRamSize">RAM Size</label>
+            <input type="text" id="tabletRamSize" placeholder="e.g., 8 GB, 12 GB (Optional)">
+          </div>
+          <div>
+            <label for="tabletStorage">Storage</label>
+            <input type="text" id="tabletStorage" placeholder="e.g., 128 GB, 256 GB (Optional)">
+          </div>
+          <div>
+            <label for="tabletScreenSize">Screen Size</label>
+            <input type="text" id="tabletScreenSize" placeholder="e.g., 10.5\", 11\" (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="tabletScreenType">Screen Type</label>
+            <input type="text" id="tabletScreenType" placeholder="e.g., OLED, LCD (Optional)">
+          </div>
+          <div>
+            <label for="tabletTouch">Touch Screen</label>
+            <input type="text" id="tabletTouch" placeholder="e.g., Touch Screen, Normal (Optional)">
+          </div>
+          <div>
+            <label for="tabletStylus">Stylus Support</label>
+            <input type="text" id="tabletStylus" placeholder="e.g., Yes, No (Optional)">
+          </div>
+          <div>
+            <label for="tabletConnectivity">Connectivity</label>
+            <input type="text" id="tabletConnectivity" placeholder="e.g., Wi-Fi + Cellular (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="tabletOs">Operating System</label>
+            <input type="text" id="tabletOs" placeholder="e.g., iOS, Android (Optional)">
+          </div>
+          <div>
+            <label for="tabletBattery">Battery Life</label>
+            <input type="text" id="tabletBattery" placeholder="e.g., Up to 10 hours (Optional)">
+          </div>
+        </div>
+      `;
+      
+      // Load dynamic filters for tablets
+      updateDynamicFilters('tablet');
+      
+    } else if (category === 'minidesktop') {
+      specsSection.style.display = 'block';
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="miniProcessor">Processor</label>
+            <input type="text" id="miniProcessor" placeholder="e.g., Intel Core i5 (Optional)">
+          </div>
+          <div>
+            <label for="miniGeneration">Generation</label>
+            <input type="text" id="miniGeneration" placeholder="e.g., 11th Gen (Optional)">
+          </div>
+          <div>
+            <label for="miniRamType">RAM Type</label>
+            <input type="text" id="miniRamType" placeholder="e.g., DDR4 (Optional)">
+          </div>
+          <div>
+            <label for="miniRamSize">RAM Size</label>
+            <input type="text" id="miniRamSize" placeholder="e.g., 16 GB (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="miniStorageType">Storage Type</label>
+            <input type="text" id="miniStorageType" placeholder="e.g., NVMe SSD (Optional)">
+          </div>
+          <div>
+            <label for="miniStorageSize">Storage Size</label>
+            <input type="text" id="miniStorageSize" placeholder="e.g., 512 GB (Optional)">
+          </div>
+          <div>
+            <label for="miniGraphics">Graphics</label>
+            <input type="text" id="miniGraphics" placeholder="e.g., Intel Iris Xe (Optional)">
+          </div>
+          <div>
+            <label for="miniFormFactor">Form Factor</label>
+            <input type="text" id="miniFormFactor" placeholder="e.g., NUC, Compact (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="miniPorts">Ports & Connectivity</label>
+            <input type="text" id="miniPorts" placeholder="e.g., USB-C, HDMI (Optional)">
+          </div>
+          <div>
+            <label for="miniCooling">Cooling System</label>
+            <input type="text" id="miniCooling" placeholder="e.g., Active Fan (Optional)">
+          </div>
+          <div>
+            <label for="miniPower">Power Supply</label>
+            <input type="text" id="miniPower" placeholder="e.g., External Adapter (Optional)">
+          </div>
+          <div>
+            <label for="miniMounting">Mounting Options</label>
+            <input type="text" id="miniMounting" placeholder="e.g., VESA Mount (Optional)">
+          </div>
+        </div>
+      `;
+      
+      // Load dynamic filters for mini desktops
+      updateDynamicFilters('minidesktop');
+      
+    } else if (category === 'allinone') {
+      specsSection.style.display = 'block';
+      dynamicSpecs.innerHTML = `
+        <div class="specs-grid">
+          <div>
+            <label for="aioProcessor">Processor</label>
+            <input type="text" id="aioProcessor" placeholder="e.g., Intel Core i7 (Optional)">
+          </div>
+          <div>
+            <label for="aioGeneration">Generation</label>
+            <input type="text" id="aioGeneration" placeholder="e.g., 12th Gen (Optional)">
+          </div>
+          <div>
+            <label for="aioRamType">RAM Type</label>
+            <input type="text" id="aioRamType" placeholder="e.g., DDR5 (Optional)">
+          </div>
+          <div>
+            <label for="aioRamSize">RAM Size</label>
+            <input type="text" id="aioRamSize" placeholder="e.g., 16 GB (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="aioStorageType">Storage Type</label>
+            <input type="text" id="aioStorageType" placeholder="e.g., SSD (Optional)">
+          </div>
+          <div>
+            <label for="aioStorageSize">Storage Size</label>
+            <input type="text" id="aioStorageSize" placeholder="e.g., 1 TB (Optional)">
+          </div>
+          <div>
+            <label for="aioScreenSize">Screen Size</label>
+            <input type="text" id="aioScreenSize" placeholder="e.g., 27\" (Optional)">
+          </div>
+          <div>
+            <label for="aioScreenQuality">Screen Quality</label>
+            <input type="text" id="aioScreenQuality" placeholder="e.g., 4K (Optional)">
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div>
+            <label for="aioGpu">Graphics</label>
+            <input type="text" id="aioGpu" placeholder="e.g., NVIDIA GeForce (Optional)">
+          </div>
+          <div>
+            <label for="aioTouch">Touch Screen</label>
+            <input type="text" id="aioTouch" placeholder="e.g., Touch Screen, Normal (Optional)">
+          </div>
+          <div>
+            <label for="aioWebcam">Webcam</label>
+            <input type="text" id="aioWebcam" placeholder="e.g., Built-in (Optional)">
+          </div>
+          <div>
+            <label for="aioSpeakers">Speakers</label>
+            <input type="text" id="aioSpeakers" placeholder="e.g., Built-in (Optional)">
+          </div>
+        </div>
+      `;
+      
+      // Load dynamic filters for All-in-One computers
+      updateDynamicFilters('allinone');
+      
+    } else {
+      specsSection.style.display = 'none';
+      updateDynamicFilters('');
+    }
+  }
+  
+  // If editing, load saved specifications
+  if (editIndex !== null) {
+    const product = products[editIndex];
+    if (product.specs) {
+      setTimeout(() => {
+        loadSpecsIntoForm(product.specs);
+      }, 100);
+    }
+    if (product.customSpecs) {
+      setTimeout(() => {
+        loadCustomSpecsIntoForm(product.customSpecs);
+      }, 150);
+    }
+  }
+}
+
+// Custom specifications functions
+function addCustomSpec() {
+  const container = document.getElementById('customSpecsContainer');
+  const newItem = document.createElement('div');
+  newItem.className = 'custom-spec-item';
+  newItem.innerHTML = `
+    <div class="custom-spec-input-group" style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+      <input type="text" class="custom-spec-label" placeholder="Label (e.g., Warranty)" style="flex: 1;">
+      <input type="text" class="custom-spec-value" placeholder="Value (e.g., 2 Years)" style="flex: 1;">
+      <button type="button" class="remove-custom-spec-btn" onclick="removeCustomSpec(this)" style="background: var(--red); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">×</button>
+    </div>
+  `;
+  container.appendChild(newItem);
+}
+
+function removeCustomSpec(button) {
+  const container = document.getElementById('customSpecsContainer');
+  if (container.children.length > 1) {
+    button.closest('.custom-spec-item').remove();
+  }
+}
+
+function getCustomSpecsFromForm() {
+  const customSpecs = [];
+  const items = document.querySelectorAll('.custom-spec-item');
+  
+  items.forEach(item => {
+    const labelInput = item.querySelector('.custom-spec-label');
+    const valueInput = item.querySelector('.custom-spec-value');
+    
+    if (labelInput && valueInput && labelInput.value.trim() && valueInput.value.trim()) {
+      customSpecs.push({
+        label: labelInput.value.trim(),
+        value: valueInput.value.trim()
+      });
+    }
+  });
+  
+  return customSpecs;
+}
+
+function loadCustomSpecsIntoForm(customSpecs) {
+  const container = document.getElementById('customSpecsContainer');
+  container.innerHTML = '';
+  
+  if (!customSpecs || customSpecs.length === 0) {
+    addCustomSpec(); // Add one empty row
+    return;
+  }
+  
+  customSpecs.forEach(spec => {
+    const newItem = document.createElement('div');
+    newItem.className = 'custom-spec-item';
+    newItem.innerHTML = `
+      <div class="custom-spec-input-group" style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+        <input type="text" class="custom-spec-label" placeholder="Label (e.g., Warranty)" value="${spec.label}" style="flex: 1;">
+        <input type="text" class="custom-spec-value" placeholder="Value (e.g., 2 Years)" value="${spec.value}" style="flex: 1;">
+        <button type="button" class="remove-custom-spec-btn" onclick="removeCustomSpec(this)" style="background: var(--red); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">×</button>
+      </div>
+    `;
+    container.appendChild(newItem);
+  });
+  
+  // Add one empty row at the end
+  addCustomSpec();
+}
+
+function updateDynamicFilters(category) {
+  const dynamicFiltersContainer = document.getElementById('dynamicFilters');
+  
+  if (category === 'laptop') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-microchip"></i> Processor</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterIntel" name="processor" onchange="updateDynamicFilter('processor', 'Intel')">
+          <label for="filterIntel">Intel</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAMD" name="processor" onchange="updateDynamicFilter('processor', 'AMD')">
+          <label for="filterAMD">AMD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterNone" name="processor" onchange="clearDynamicFilter('processor')">
+          <label for="filterNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-memory"></i> RAM Size</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterRAM8" name="ram" onchange="updateDynamicFilter('ram', '8')">
+          <label for="filterRAM8">8 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRAM16" name="ram" onchange="updateDynamicFilter('ram', '16')">
+          <label for="filterRAM16">16 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRAM32" name="ram" onchange="updateDynamicFilter('ram', '32')">
+          <label for="filterRAM32">32 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRAMNone" name="ram" onchange="clearDynamicFilter('ram')">
+          <label for="filterRAMNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-hdd"></i> Storage Type</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="checkbox" id="filterStorageSSD" onchange="toggleStorageFilter('SSD')">
+          <label for="filterStorageSSD">SSD</label>
+        </div>
+        <div class="filter-option">
+          <input type="checkbox" id="filterStorageHDD" onchange="toggleStorageFilter('HDD')">
+          <label for="filterStorageHDD">HDD</label>
+        </div>
+        <div class="filter-option">
+          <input type="checkbox" id="filterStorageNVMe" onchange="toggleStorageFilter('NVMe')">
+          <label for="filterStorageNVMe">NVMe</label>
+        </div>
+        <div class="filter-option">
+          <input type="checkbox" id="filterStorageNone" onchange="clearStorageFilters()">
+          <label for="filterStorageNone">Clear Storage Filters</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-desktop"></i> Screen Quality</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterHD" name="screenQuality" onchange="updateDynamicFilter('screenQuality', 'HD')">
+          <label for="filterHD">HD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterFullHD" name="screenQuality" onchange="updateDynamicFilter('screenQuality', 'Full HD')">
+          <label for="filterFullHD">Full HD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filter2K" name="screenQuality" onchange="updateDynamicFilter('screenQuality', '2K')">
+          <label for="filter2K">2K</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filter4K" name="screenQuality" onchange="updateDynamicFilter('screenQuality', '4K')">
+          <label for="filter4K">4K</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterScreenNone" name="screenQuality" onchange="clearDynamicFilter('screenQuality')">
+          <label for="filterScreenNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-sync-alt"></i> Refresh Rate</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filter60Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '60')">
+          <label for="filter60Hz">60 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filter120Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '120')">
+          <label for="filter120Hz">120 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filter144Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '144')">
+          <label for="filter144Hz">144 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filter240Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '240')">
+          <label for="filter240Hz">240 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRefreshNone" name="refreshRate" onchange="clearDynamicFilter('refreshRate')">
+          <label for="filterRefreshNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-touch"></i> Touch Screen</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterTouchYes" name="touchScreen" onchange="updateTouchScreenFilter('touch')">
+          <label for="filterTouchYes">Touch Screen</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterTouchNo" name="touchScreen" onchange="updateTouchScreenFilter('normal')">
+          <label for="filterTouchNo">Normal Screen</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterTouchNone" name="touchScreen" onchange="clearTouchScreenFilter()">
+          <label for="filterTouchNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-desktop"></i> GPU Type</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterGPUIntel" name="gpu" onchange="updateGPUFilter('integrated', 'Intel')">
+          <label for="filterGPUIntel">Intel Integrated</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterGPUAMD" name="gpu" onchange="updateGPUFilter('integrated', 'AMD')">
+          <label for="filterGPUAMD">AMD Integrated</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterGPUNVIDIA" name="gpu" onchange="updateGPUFilter('dedicated', 'NVIDIA')">
+          <label for="filterGPUNVIDIA">NVIDIA Dedicated</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterGPUAMDdedicated" name="gpu" onchange="updateGPUFilter('dedicated', 'AMD')">
+          <label for="filterGPUAMDdedicated">AMD Dedicated</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterGPUDual" name="gpu" onchange="updateGPUFilter('dual', 'Any')">
+          <label for="filterGPUDual">Dual GPU (Integrated + Dedicated)</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterGPUNone" name="gpu" onchange="clearGPUFilter()">
+          <label for="filterGPUNone">No GPU Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else if (category === 'desktop') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-microchip"></i> Processor</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterIntel" name="processor" onchange="updateDynamicFilter('processor', 'Intel')">
+          <label for="filterIntel">Intel</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAMD" name="processor" onchange="updateDynamicFilter('processor', 'AMD')">
+          <label for="filterAMD">AMD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterNone" name="processor" onchange="clearDynamicFilter('processor')">
+          <label for="filterNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-memory"></i> RAM Size</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterRAM8" name="ram" onchange="updateDynamicFilter('ram', '8')">
+          <label for="filterRAM8">8 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRAM16" name="ram" onchange="updateDynamicFilter('ram', '16')">
+          <label for="filterRAM16">16 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRAM32" name="ram" onchange="updateDynamicFilter('ram', '32')">
+          <label for="filterRAM32">32 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterRAMNone" name="ram" onchange="clearDynamicFilter('ram')">
+          <label for="filterRAMNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else if (category === 'printer') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-print"></i> Printer Type</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterInkjet" name="printerType" onchange="updateDynamicFilter('printerType', 'Inkjet')">
+          <label for="filterInkjet">Inkjet</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterLaser" name="printerType" onchange="updateDynamicFilter('printerType', 'Laser')">
+          <label for="filterLaser">Laser</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterPrinterNone" name="printerType" onchange="clearDynamicFilter('printerType')">
+          <label for="filterPrinterNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tint"></i> Ink Type</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterCartridge" name="inkType" onchange="updateDynamicFilter('inkType', 'Cartridge')">
+          <label for="filterCartridge">Cartridge</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterToner" name="inkType" onchange="updateDynamicFilter('inkType', 'Toner')">
+          <label for="filterToner">Toner</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterTank" name="inkType" onchange="updateDynamicFilter('inkType', 'Tank')">
+          <label for="filterTank">Tank System</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterInkNone" name="inkType" onchange="clearDynamicFilter('inkType')">
+          <label for="filterInkNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-palette"></i> Print Technology</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterColor" name="printTech" onchange="updateDynamicFilter('printTech', 'Color')">
+          <label for="filterColor">Color</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonochrome" name="printTech" onchange="updateDynamicFilter('printTech', 'Monochrome')">
+          <label for="filterMonochrome">Monochrome</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterBoth" name="printTech" onchange="updateDynamicFilter('printTech', 'Both')">
+          <label for="filterBoth">Color & Monochrome</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterTechNone" name="printTech" onchange="clearDynamicFilter('printTech')">
+          <label for="filterTechNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else if (category === 'monitor') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-desktop"></i> Screen Size</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor24" name="monitorSize" onchange="updateDynamicFilter('monitorSize', '24')">
+          <label for="filterMonitor24">24"</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor27" name="monitorSize" onchange="updateDynamicFilter('monitorSize', '27')">
+          <label for="filterMonitor27">27"</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor32" name="monitorSize" onchange="updateDynamicFilter('monitorSize', '32')">
+          <label for="filterMonitor32">32"</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitorNone" name="monitorSize" onchange="clearDynamicFilter('monitorSize')">
+          <label for="filterMonitorNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-expand"></i> Screen Quality</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMonitorHD" name="screenQuality" onchange="updateDynamicFilter('screenQuality', 'HD')">
+          <label for="filterMonitorHD">HD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitorFullHD" name="screenQuality" onchange="updateDynamicFilter('screenQuality', 'Full HD')">
+          <label for="filterMonitorFullHD">Full HD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor2K" name="screenQuality" onchange="updateDynamicFilter('screenQuality', '2K')">
+          <label for="filterMonitor2K">2K (QHD)</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor4K" name="screenQuality" onchange="updateDynamicFilter('screenQuality', '4K')">
+          <label for="filterMonitor4K">4K (UHD)</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitorUltraWide" name="screenQuality" onchange="updateDynamicFilter('screenQuality', 'UltraWide')">
+          <label for="filterMonitorUltraWide">UltraWide</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitorQualityNone" name="screenQuality" onchange="clearDynamicFilter('screenQuality')">
+          <label for="filterMonitorQualityNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-sync-alt"></i> Refresh Rate</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor60Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '60')">
+          <label for="filterMonitor60Hz">60 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor75Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '75')">
+          <label for="filterMonitor75Hz">75 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor120Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '120')">
+          <label for="filterMonitor120Hz">120 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor144Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '144')">
+          <label for="filterMonitor144Hz">144 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor165Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '165')">
+          <label for="filterMonitor165Hz">165 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitor240Hz" name="refreshRate" onchange="updateDynamicFilter('refreshRate', '240')">
+          <label for="filterMonitor240Hz">240 Hz</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMonitorRefreshNone" name="refreshRate" onchange="clearDynamicFilter('refreshRate')">
+          <label for="filterMonitorRefreshNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-layer-group"></i> Panel Type</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterPanelIPS" name="panelType" onchange="updateDynamicFilter('panelType', 'IPS')">
+          <label for="filterPanelIPS">IPS</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterPanelVA" name="panelType" onchange="updateDynamicFilter('panelType', 'VA')">
+          <label for="filterPanelVA">VA</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterPanelTN" name="panelType" onchange="updateDynamicFilter('panelType', 'TN')">
+          <label for="filterPanelTN">TN</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterPanelOLED" name="panelType" onchange="updateDynamicFilter('panelType', 'OLED')">
+          <label for="filterPanelOLED">OLED</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterPanelNone" name="panelType" onchange="clearDynamicFilter('panelType')">
+          <label for="filterPanelNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else if (category === 'tablet') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-tablet-alt"></i> Operating System</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filteriOS" name="os" onchange="updateDynamicFilter('os', 'iOS')">
+          <label for="filteriOS">iOS</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAndroid" name="os" onchange="updateDynamicFilter('os', 'Android')">
+          <label for="filterAndroid">Android</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterWindows" name="os" onchange="updateDynamicFilter('os', 'Windows')">
+          <label for="filterWindows">Windows</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterOSNone" name="os" onchange="clearDynamicFilter('os')">
+          <label for="filterOSNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-touch"></i> Touch Screen</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterTabletTouchYes" name="tabletTouch" onchange="updateTouchScreenFilter('touch')">
+          <label for="filterTabletTouchYes">Touch Screen</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterTabletTouchNo" name="tabletTouch" onchange="updateTouchScreenFilter('normal')">
+          <label for="filterTabletTouchNo">Normal Screen</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterTabletTouchNone" name="tabletTouch" onchange="clearTouchScreenFilter()">
+          <label for="filterTabletTouchNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-pen"></i> Stylus Support</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterStylusYes" name="stylus" onchange="updateDynamicFilter('stylus', 'Yes')">
+          <label for="filterStylusYes">With Stylus</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterStylusNo" name="stylus" onchange="updateDynamicFilter('stylus', 'No')">
+          <label for="filterStylusNo">No Stylus</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterStylusNone" name="stylus" onchange="clearDynamicFilter('stylus')">
+          <label for="filterStylusNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-wifi"></i> Connectivity</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterWifiOnly" name="connectivity" onchange="updateDynamicFilter('connectivity', 'Wi-Fi')">
+          <label for="filterWifiOnly">Wi-Fi Only</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterCellular" name="connectivity" onchange="updateDynamicFilter('connectivity', 'Wi-Fi + Cellular')">
+          <label for="filterCellular">Wi-Fi + Cellular</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filter5G" name="connectivity" onchange="updateDynamicFilter('connectivity', '5G')">
+          <label for="filter5G">5G</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConnectivityNone" name="connectivity" onchange="clearDynamicFilter('connectivity')">
+          <label for="filterConnectivityNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else if (category === 'minidesktop') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-microchip"></i> Processor</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMiniIntel" name="processor" onchange="updateDynamicFilter('processor', 'Intel')">
+          <label for="filterMiniIntel">Intel</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniAMD" name="processor" onchange="updateDynamicFilter('processor', 'AMD')">
+          <label for="filterMiniAMD">AMD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniNone" name="processor" onchange="clearDynamicFilter('processor')">
+          <label for="filterMiniNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-memory"></i> RAM Size</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMiniRAM8" name="ram" onchange="updateDynamicFilter('ram', '8')">
+          <label for="filterMiniRAM8">8 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniRAM16" name="ram" onchange="updateDynamicFilter('ram', '16')">
+          <label for="filterMiniRAM16">16 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniRAM32" name="ram" onchange="updateDynamicFilter('ram', '32')">
+          <label for="filterMiniRAM32">32 GB</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniRAMNone" name="ram" onchange="clearDynamicFilter('ram')">
+          <label for="filterMiniRAMNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-hdd"></i> Storage Type</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMiniSSD" name="storage" onchange="updateDynamicFilter('storage', 'SSD')">
+          <label for="filterMiniSSD">SSD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniNVMe" name="storage" onchange="updateDynamicFilter('storage', 'NVMe')">
+          <label for="filterMiniNVMe">NVMe SSD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniEMMC" name="storage" onchange="updateDynamicFilter('storage', 'eMMC')">
+          <label for="filterMiniEMMC">eMMC</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniStorageNone" name="storage" onchange="clearDynamicFilter('storage')">
+          <label for="filterMiniStorageNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-desktop"></i> Form Factor</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterMiniNUC" name="formfactor" onchange="updateDynamicFilter('formfactor', 'NUC')">
+          <label for="filterMiniNUC">NUC</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniStick" name="formfactor" onchange="updateDynamicFilter('formfactor', 'Stick')">
+          <label for="filterMiniStick">PC Stick</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniCompact" name="formfactor" onchange="updateDynamicFilter('formfactor', 'Compact')">
+          <label for="filterMiniCompact">Compact</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterMiniFormNone" name="formfactor" onchange="clearDynamicFilter('formfactor')">
+          <label for="filterMiniFormNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else if (category === 'allinone') {
+    dynamicFiltersContainer.innerHTML = `
+      <h3><i class="fas fa-microchip"></i> Processor</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterAIOIntel" name="processor" onchange="updateDynamicFilter('processor', 'Intel')">
+          <label for="filterAIOIntel">Intel</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIOAMD" name="processor" onchange="updateDynamicFilter('processor', 'AMD')">
+          <label for="filterAIOAMD">AMD</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIONone" name="processor" onchange="clearDynamicFilter('processor')">
+          <label for="filterAIONone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-touch"></i> Touch Screen</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterAIOTouchYes" name="aiotouch" onchange="updateTouchScreenFilter('touch')">
+          <label for="filterAIOTouchYes">Touch Screen</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIOTouchNo" name="aiotouch" onchange="updateTouchScreenFilter('normal')">
+          <label for="filterAIOTouchNo">Normal Screen</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIOTouchNone" name="aiotouch" onchange="clearTouchScreenFilter()">
+          <label for="filterAIOTouchNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-desktop"></i> Screen Size</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterAIO24" name="aiosize" onchange="updateDynamicFilter('aiosize', '24')">
+          <label for="filterAIO24">24"</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIO27" name="aiosize" onchange="updateDynamicFilter('aiosize', '27')">
+          <label for="filterAIO27">27"</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIO32" name="aiosize" onchange="updateDynamicFilter('aiosize', '32')">
+          <label for="filterAIO32">32"</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIOSizeNone" name="aiosize" onchange="clearDynamicFilter('aiosize')">
+          <label for="filterAIOSizeNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-video"></i> Webcam</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterAIOWebcamYes" name="webcam" onchange="updateDynamicFilter('webcam', 'Built-in')">
+          <label for="filterAIOWebcamYes">With Webcam</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIOWebcamNo" name="webcam" onchange="updateDynamicFilter('webcam', 'None')">
+          <label for="filterAIOWebcamNo">No Webcam</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterAIOWebcamNone" name="webcam" onchange="clearDynamicFilter('webcam')">
+          <label for="filterAIOWebcamNone">No Filter</label>
+        </div>
+      </div>
+      
+      <h3><i class="fas fa-tags"></i> Condition</h3>
+      <div class="dynamic-filters show">
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNew" name="condition" onchange="updateDynamicFilter('condition', 'new')">
+          <label for="filterConditionNew">New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionLikeNew" name="condition" onchange="updateDynamicFilter('condition', 'like-new')">
+          <label for="filterConditionLikeNew">Like New</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionModeratelyUsed" name="condition" onchange="updateDynamicFilter('condition', 'moderately-used')">
+          <label for="filterConditionModeratelyUsed">Moderately Used</label>
+        </div>
+        <div class="filter-option">
+          <input type="radio" id="filterConditionNone" name="condition" onchange="clearDynamicFilter('condition')">
+          <label for="filterConditionNone">No Filter</label>
+        </div>
+      </div>
+    `;
+  } else {
+    dynamicFiltersContainer.innerHTML = '';
+  }
+}
+
+// Touch screen filter functions
+function updateTouchScreenFilter(value) {
+  touchScreenFilter = value;
+  render();
+}
+
+function clearTouchScreenFilter() {
+  touchScreenFilter = '';
+  // Uncheck all touch screen radio buttons
+  const touchRadios = document.querySelectorAll('input[name="touchScreen"], input[name="tabletTouch"], input[name="aiotouch"]');
+  touchRadios.forEach(radio => {
+    radio.checked = false;
+  });
+  render();
+}
+
+// New storage filter functions
+function toggleStorageFilter(storageType) {
+  const index = selectedStorageTypes.indexOf(storageType);
+  if (index > -1) {
+    selectedStorageTypes.splice(index, 1);
+  } else {
+    selectedStorageTypes.push(storageType);
+  }
+  
+  // Update checkbox state
+  const checkbox = document.getElementById(`filterStorage${storageType}`);
+  if (checkbox) {
+    checkbox.checked = selectedStorageTypes.includes(storageType);
+  }
+  
+  // Clear the "Clear Storage Filters" checkbox if any storage type is selected
+  const clearCheckbox = document.getElementById('filterStorageNone');
+  if (clearCheckbox && selectedStorageTypes.length > 0) {
+    clearCheckbox.checked = false;
+  }
+  
+  render();
+}
+
+function clearStorageFilters() {
+  selectedStorageTypes = [];
+  
+  // Uncheck all storage type checkboxes
+  const checkboxes = ['filterStorageSSD', 'filterStorageHDD', 'filterStorageNVMe'];
+  checkboxes.forEach(id => {
+    const checkbox = document.getElementById(id);
+    if (checkbox) checkbox.checked = false;
+  });
+  
+  // Check the clear checkbox
+  const clearCheckbox = document.getElementById('filterStorageNone');
+  if (clearCheckbox) clearCheckbox.checked = true;
+  
+  render();
+}
+
+// New GPU filter functions
+function updateGPUFilter(gpuType, gpuBrand) {
+  selectedGPUType = gpuType;
+  selectedGPUBrand = gpuBrand;
+  
+  render();
+}
+
+function clearGPUFilter() {
+  selectedGPUType = '';
+  selectedGPUBrand = '';
+  
+  // Uncheck all GPU radio buttons
+  const gpuRadios = document.querySelectorAll('input[name="gpu"]');
+  gpuRadios.forEach(radio => {
+    radio.checked = false;
+  });
+  
+  // Check the "No GPU Filter" radio button
+  const noneRadio = document.getElementById('filterGPUNone');
+  if (noneRadio) noneRadio.checked = true;
+  
+  render();
+}
+
+function updateDynamicFilter(filterType, value) {
+  dynamicFilters[filterType] = value;
+  render();
+}
+
+function clearDynamicFilter(filterType) {
+  delete dynamicFilters[filterType];
+  render();
+}
+
+function loadSpecsIntoForm(specs) {
+  if (!specs) return;
+  
+  const category = document.getElementById('cat').value;
+  
+  // Load condition (updated for new values)
+  const product = products[editIndex];
+  const condition = product.condition || 'new';
+  if (condition === 'like-new') {
+    document.getElementById('conditionLikeNew').checked = true;
+  } else if (condition === 'moderately-used') {
+    document.getElementById('conditionModeratelyUsed').checked = true;
+  } else if (condition === 'used') {
+    // For backward compatibility, map old "used" to "like-new"
+    document.getElementById('conditionLikeNew').checked = true;
+  } else {
+    document.getElementById('conditionNew').checked = true;
+  }
+  
+  if (category === 'laptop') {
+    if (specs.processor) document.getElementById('processor').value = specs.processor;
+    if (specs.generation) document.getElementById('generation').value = specs.generation;
+    if (specs.ramType) document.getElementById('ramType').value = specs.ramType;
+    if (specs.ramSize) document.getElementById('ramSize').value = specs.ramSize;
+    if (specs.batteryLife) document.getElementById('batteryLife').value = specs.batteryLife;
+    if (specs.screenSize) document.getElementById('screenSize').value = specs.screenSize;
+    if (specs.screenQuality) document.getElementById('screenQuality').value = specs.screenQuality;
+    if (specs.refreshRate) document.getElementById('refreshRateLaptop').value = specs.refreshRate;
+    if (specs.touchScreen) document.getElementById('touchScreen').value = specs.touchScreen;
+    if (specs.integratedGPU) document.getElementById('integratedGPU').value = specs.integratedGPU;
+    if (specs.dedicatedGPU) document.getElementById('dedicatedGPU').value = specs.dedicatedGPU;
+    
+    // Load storage items
+    if (specs.storage && specs.storage.length > 0) {
+      // Clear existing storage items
+      const storageContainer = document.getElementById('storageContainer');
+      storageContainer.innerHTML = '';
+      storageItems = 0;
+      
+      // Add storage items
+      specs.storage.forEach((storage, index) => {
+        addStorageItem();
+        const storageItem = document.getElementById(`storageItem${index + 1}`);
+        if (storageItem) {
+          const typeInput = storageItem.querySelector('.storageTypeCustom');
+          const sizeInput = storageItem.querySelector('.storageSizeCustom');
+          if (typeInput) typeInput.value = storage.type;
+          if (sizeInput) sizeInput.value = storage.size;
+        }
+      });
+    }
+    
+  } else if (category === 'desktop') {
+    if (specs.processor) document.getElementById('processor').value = specs.processor;
+    if (specs.generation) document.getElementById('generation').value = specs.generation;
+    if (specs.ramType) document.getElementById('ramType').value = specs.ramType;
+    if (specs.ramSize) document.getElementById('ramSize').value = specs.ramSize;
+    if (specs.gpu) document.getElementById('gpu').value = specs.gpu;
+    if (specs.psu) document.getElementById('psu').value = specs.psu;
+    if (specs.caseSize) document.getElementById('caseSize').value = specs.caseSize;
+    
+    // Load storage items
+    if (specs.storage && specs.storage.length > 0) {
+      // Clear existing storage items
+      const storageContainer = document.getElementById('storageContainer');
+      storageContainer.innerHTML = '';
+      storageItems = 0;
+      
+      // Add storage items
+      specs.storage.forEach((storage, index) => {
+        addStorageItem();
+        const storageItem = document.getElementById(`storageItem${index + 1}`);
+        if (storageItem) {
+          const typeInput = storageItem.querySelector('.storageTypeCustom');
+          const sizeInput = storageItem.querySelector('.storageSizeCustom');
+          if (typeInput) typeInput.value = storage.type;
+          if (sizeInput) sizeInput.value = storage.size;
+        }
+      });
+    }
+    
+  } else if (category === 'printer') {
+    if (specs.printerType) document.getElementById('printerType').value = specs.printerType;
+    if (specs.printTechnology) document.getElementById('printTechnology').value = specs.printTechnology;
+    if (specs.printSpeed) document.getElementById('printSpeed').value = specs.printSpeed;
+    if (specs.paperSize) document.getElementById('paperSize').value = specs.paperSize;
+    if (specs.connectivity) document.getElementById('connectivity').value = specs.connectivity;
+    if (specs.duplex) document.getElementById('duplex').value = specs.duplex;
+    if (specs.inkType) document.getElementById('inkType').value = specs.inkType;
+    if (specs.resolution) document.getElementById('resolution').value = specs.resolution;
+  } else if (category === 'monitor') {
+    if (specs.screenSize) document.getElementById('screenSizeMonitor').value = specs.screenSize;
+    if (specs.screenQuality) document.getElementById('screenQualityMonitor').value = specs.screenQuality;
+    if (specs.refreshRate) document.getElementById('refreshRateMonitor').value = specs.refreshRate;
+    if (specs.panelType) document.getElementById('panelType').value = specs.panelType;
+    if (specs.responseTime) document.getElementById('responseTime').value = specs.responseTime;
+    if (specs.curved) document.getElementById('curved').value = specs.curved;
+    if (specs.hdr) document.getElementById('hdr').value = specs.hdr;
+    if (specs.connectivity) document.getElementById('connectivityMonitor').value = specs.connectivity;
+    if (specs.aspectRatio) document.getElementById('aspectRatio').value = specs.aspectRatio;
+    if (specs.syncTechnology) document.getElementById('syncTechnology').value = specs.syncTechnology;
+  } else if (category === 'tablet') {
+    if (specs.processor) document.getElementById('tabletProcessor').value = specs.processor;
+    if (specs.ramSize) document.getElementById('tabletRamSize').value = specs.ramSize;
+    if (specs.storage) document.getElementById('tabletStorage').value = specs.storage;
+    if (specs.screenSize) document.getElementById('tabletScreenSize').value = specs.screenSize;
+    if (specs.screenType) document.getElementById('tabletScreenType').value = specs.screenType;
+    if (specs.touchScreen) document.getElementById('tabletTouch').value = specs.touchScreen;
+    if (specs.stylusSupport) document.getElementById('tabletStylus').value = specs.stylusSupport;
+    if (specs.connectivity) document.getElementById('tabletConnectivity').value = specs.connectivity;
+    if (specs.os) document.getElementById('tabletOs').value = specs.os;
+    if (specs.batteryLife) document.getElementById('tabletBattery').value = specs.batteryLife;
+  } else if (category === 'minidesktop') {
+    if (specs.processor) document.getElementById('miniProcessor').value = specs.processor;
+    if (specs.generation) document.getElementById('miniGeneration').value = specs.generation;
+    if (specs.ramType) document.getElementById('miniRamType').value = specs.ramType;
+    if (specs.ramSize) document.getElementById('miniRamSize').value = specs.ramSize;
+    if (specs.storageType) document.getElementById('miniStorageType').value = specs.storageType;
+    if (specs.storageSize) document.getElementById('miniStorageSize').value = specs.storageSize;
+    if (specs.graphics) document.getElementById('miniGraphics').value = specs.graphics;
+    if (specs.formFactor) document.getElementById('miniFormFactor').value = specs.formFactor;
+    if (specs.ports) document.getElementById('miniPorts').value = specs.ports;
+    if (specs.cooling) document.getElementById('miniCooling').value = specs.cooling;
+    if (specs.power) document.getElementById('miniPower').value = specs.power;
+    if (specs.mounting) document.getElementById('miniMounting').value = specs.mounting;
+  } else if (category === 'allinone') {
+    if (specs.processor) document.getElementById('aioProcessor').value = specs.processor;
+    if (specs.generation) document.getElementById('aioGeneration').value = specs.generation;
+    if (specs.ramType) document.getElementById('aioRamType').value = specs.ramType;
+    if (specs.ramSize) document.getElementById('aioRamSize').value = specs.ramSize;
+    if (specs.storageType) document.getElementById('aioStorageType').value = specs.storageType;
+    if (specs.storageSize) document.getElementById('aioStorageSize').value = specs.storageSize;
+    if (specs.screenSize) document.getElementById('aioScreenSize').value = specs.screenSize;
+    if (specs.screenQuality) document.getElementById('aioScreenQuality').value = specs.screenQuality;
+    if (specs.gpu) document.getElementById('aioGpu').value = specs.gpu;
+    if (specs.touchScreen) document.getElementById('aioTouch').value = specs.touchScreen;
+    if (specs.webcam) document.getElementById('aioWebcam').value = specs.webcam;
+    if (specs.speakers) document.getElementById('aioSpeakers').value = specs.speakers;
+  }
+}
+
+function addStorageItem() {
+  storageItems++;
+  const storageContainer = document.getElementById('storageContainer');
+  const newItem = document.createElement('div');
+  newItem.className = 'multi-select-item';
+  newItem.id = `storageItem${storageItems}`;
+  newItem.innerHTML = `
+    <input type="text" class="storageTypeCustom" placeholder="Storage Type (e.g., SSD)" style="flex: 1;">
+    <input type="text" class="storageSizeCustom" placeholder="Size (e.g., 256 GB)" style="flex: 1;">
+    <button type="button" class="remove-btn" onclick="removeStorageItem(${storageItems})">×</button>
+  `;
+  storageContainer.appendChild(newItem);
+}
+
+function removeStorageItem(itemId) {
+  const item = document.getElementById(`storageItem${itemId}`);
+  if (item && storageItems > 1) {
+    item.remove();
+  }
+}
+
+// Multiple Image Functions - MODIFIED to save as base64
+function handleMultiImageUpload(event) {
+  const files = event.target.files;
+  if (files.length > 0) {
+    Array.from(files).forEach(file => {
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          // Save as base64 data URL
+          uploadedImages.push(e.target.result);
+          updateImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+}
+
+function handleDragOverMulti(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  event.currentTarget.classList.add('drag-over');
+}
+
+function handleDragLeaveMulti(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  event.currentTarget.classList.remove('drag-over');
+}
+
+function handleDropMulti(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  event.currentTarget.classList.remove('drag-over');
+  
+  const files = event.dataTransfer.files;
+  if (files.length > 0) {
+    Array.from(files).forEach(file => {
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          // Save as base64 data URL
+          uploadedImages.push(e.target.result);
+          updateImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+}
+
+function updateImagePreviews() {
+  const previewsContainer = document.getElementById('imagePreviews');
+  previewsContainer.innerHTML = '';
+  
+  uploadedImages.forEach((image, index) => {
+    const previewItem = document.createElement('div');
+    previewItem.className = 'image-preview-item';
+    previewItem.innerHTML = `
+      <img src="${image}" alt="Preview ${index + 1}">
+      <button class="remove-image-btn" onclick="removeImage(${index})">×</button>
+    `;
+    previewsContainer.appendChild(previewItem);
+  });
+}
+
+function removeImage(index) {
+  uploadedImages.splice(index, 1);
+  updateImagePreviews();
+}
+
+// Image Carousel Functions
+function nextImage(cardId, productIndex) {
+  if (!currentProductImages[cardId]) return;
+  
+  const images = currentProductImages[cardId].images;
+  let currentIndex = currentProductImages[cardId].currentIndex;
+  
+  currentIndex = (currentIndex + 1) % images.length;
+  currentProductImages[cardId].currentIndex = currentIndex;
+  
+  updateCardImage(cardId, productIndex);
+}
+
+function prevImage(cardId, productIndex) {
+  if (!currentProductImages[cardId]) return;
+  
+  const images = currentProductImages[cardId].images;
+  let currentIndex = currentProductImages[cardId].currentIndex;
+  
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+  currentProductImages[cardId].currentIndex = currentIndex;
+  
+  updateCardImage(cardId, productIndex);
+}
+
+function updateCardImage(cardId, productIndex) {
+  const images = currentProductImages[cardId].images;
+  const currentIndex = currentProductImages[cardId].currentIndex;
+  
+  const imgElement = document.getElementById(`cardImage-${cardId}`);
+  const counterElement = document.getElementById(`imageCounter-${cardId}`);
+  
+  if (imgElement) {
+    imgElement.src = images[currentIndex];
+  }
+  
+  if (counterElement) {
+    counterElement.textContent = `${currentIndex + 1}/${images.length}`;
+  }
+}
+
+// Filter Functions
+function filterByCategory(category) {
+  currentCategoryFilter = category;
+  
+  // Update active button
+  document.querySelectorAll('#categoryFilters .filter-tag').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  // Update dynamic filters based on category
+  updateDynamicFilters(category);
+  
+  // Clear filters when category changes
+  selectedStorageTypes = [];
+  selectedGPUType = '';
+  selectedGPUBrand = '';
+  touchScreenFilter = '';
+  
+  // Re-render products
+  render();
+}
+
+function filterByBrand(brand) {
+  currentBrandFilter = brand;
+  
+  // Update active button
+  document.querySelectorAll('#brandFilters .filter-tag').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  // Re-render products
+  render();
+}
+
+function applyPriceFilter() {
+  const minPrice = parseFloat(document.getElementById('minPrice').value);
+  const maxPrice = parseFloat(document.getElementById('maxPrice').value);
+  
+  priceFilter.min = isNaN(minPrice) ? null : minPrice;
+  priceFilter.max = isNaN(maxPrice) ? null : maxPrice;
+  
+  render();
+}
+
+function clearAllFilters() {
+  currentCategoryFilter = 'all';
+  currentBrandFilter = 'all';
+  priceFilter = { min: null, max: null };
+  dynamicFilters = {};
+  selectedStorageTypes = [];
+  selectedGPUType = '';
+  selectedGPUBrand = '';
+  touchScreenFilter = '';
+  searchQuery = '';
+  
+  // Reset UI
+  document.querySelectorAll('.filter-tag').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.querySelector('#categoryFilters .filter-tag:first-child').classList.add('active');
+  document.querySelector('#brandFilters .filter-tag:first-child').classList.add('active');
+  
+  document.getElementById('minPrice').value = '';
+  document.getElementById('maxPrice').value = '';
+  document.getElementById('searchBar').value = '';
+  
+  // Clear dynamic filter radio buttons
+  document.querySelectorAll('.filter-option input[type="radio"]').forEach(radio => {
+    radio.checked = false;
+  });
+  
+  // Clear checkbox filters
+  document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
+    checkbox.checked = false;
+  });
+  
+  // Check the "No GPU Filter" radio button
+  const noneRadio = document.getElementById('filterGPUNone');
+  if (noneRadio) noneRadio.checked = true;
+  
+  // Check the "Clear Storage Filters" checkbox
+  const clearStorageCheckbox = document.getElementById('filterStorageNone');
+  if (clearStorageCheckbox) clearStorageCheckbox.checked = true;
+  
+  // Clear dynamic filters container
+  document.getElementById('dynamicFilters').innerHTML = '';
+  
+  render();
+  showNotification('All filters cleared', 'info');
+}
+
+// Update user interface based on login status
+function updateUserUI() {
+  const userEmail = document.getElementById('userEmail');
+  const loginBtn = document.getElementById('loginBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const adminBadge = document.getElementById('adminBadge');
+  const addBtn = document.getElementById('addBtn');
+  const bulkDeleteBtn = document.getElementById('bulkDeleteBtn');
+  const historyBtn = document.getElementById('historyBtn');
+  
+  if (isAdmin) {
+    // Admin is logged in
+    userEmail.textContent = 'Admin';
+    userEmail.style.display = 'inline';
+    loginBtn.style.display = 'none';
+    logoutBtn.style.display = 'inline';
+    adminBadge.style.display = 'inline';
+    addBtn.classList.add('show');
+    historyBtn.style.display = 'inline';
+    
+    // Show bulk delete if there are sold items
+    const hasSoldItems = products.some(p => p.stock === 0);
+    if (hasSoldItems) {
+      bulkDeleteBtn.classList.add('show');
+    } else {
+      bulkDeleteBtn.classList.remove('show');
+    }
+    
+  } else {
+    // No admin logged in
+    userEmail.textContent = '';
+    userEmail.style.display = 'none';
+    loginBtn.style.display = 'none'; // Hidden, only shown via Ctrl+/
+    logoutBtn.style.display = 'none';
+    adminBadge.style.display = 'none';
+    addBtn.classList.remove('show');
+    bulkDeleteBtn.classList.remove('show');
+    historyBtn.style.display = 'none';
+  }
+}
+
+// Password Login Functions
+function openPasswordModal() {
+  document.getElementById('passwordModal').classList.add('show');
+  document.getElementById('adminPassword').focus();
+}
+
+function closePasswordModal() {
+  document.getElementById('passwordModal').classList.remove('show');
+  document.getElementById('adminPassword').value = '';
+}
+
+function togglePasswordVisibility() {
+  const passwordInput = document.getElementById('adminPassword');
+  const toggleButton = document.querySelector('.toggle-password i');
+  
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    toggleButton.className = 'fas fa-eye-slash';
+  } else {
+    passwordInput.type = 'password';
+    toggleButton.className = 'fas fa-eye';
+  }
+}
+
+function adminLogin() {
+  const password = document.getElementById('adminPassword').value;
+  
+  if (!password) {
+    showNotification('Please enter the admin password', 'error');
+    return;
+  }
+  
+  if (password === ADMIN_PASSWORD) {
+    // Save admin status to localStorage
+    currentUser = { isAdmin: true };
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    isAdmin = true;
+    
+    closePasswordModal();
+    updateUserUI();
+    render(); // Re-render to update button visibility
+    
+    showNotification(`Admin access granted!`, 'success');
+  } else {
+    showNotification('Incorrect password', 'error');
+  }
+}
+
+function logout() {
+  currentUser = null;
+  isAdmin = false;
+  localStorage.removeItem("currentUser");
+  updateUserUI();
+  render(); // Re-render to hide admin buttons
+  showNotification('Logged out successfully', 'info');
+}
+
+// History Functions
+function addHistory(action, productTitle, amount = null, productCategory = null) {
+  const historyItem = {
+    id: Date.now(),
+    action: action, // 'added', 'sold', 'restocked', 'deleted'
+    product: productTitle,
+    category: productCategory,
+    amount: amount,
+    timestamp: new Date().toISOString()
+  };
+  
+  history.unshift(historyItem);
+  
+  // Keep only last 100 history items
+  if (history.length > 100) {
+    history = history.slice(0, 100);
+  }
+  
+  localStorage.setItem('productHistory', JSON.stringify(history));
+}
+
+function openHistoryModal() {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  renderHistory();
+  document.getElementById('historyModal').classList.add('show');
+}
+
+function closeHistoryModal() {
+  document.getElementById('historyModal').classList.remove('show');
+}
+
+function renderHistory() {
+  const historyContainer = document.getElementById('historyContainer');
+  
+  if (history.length === 0) {
+    historyContainer.innerHTML = `
+      <div style="text-align: center; padding: 3rem; color: var(--gray);">
+        <h3>No activity history yet</h3>
+        <p>Your product activities will appear here</p>
+      </div>
+    `;
+    return;
+  }
+  
+  historyContainer.innerHTML = history.map(item => {
+    const date = new Date(item.timestamp);
+    const timeString = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const dateString = date.toLocaleDateString();
+    
+    let actionIcon = '📝';
+    let actionText = '';
+    let amountText = '';
+    
+    switch(item.action) {
+      case 'added':
+        actionIcon = '🆕';
+        actionText = 'Product added';
+        break;
+      case 'sold':
+        actionIcon = '💰';
+        actionText = 'Product sold';
+        amountText = `-${item.amount} unit(s)`;
+        break;
+      case 'restocked':
+        actionIcon = '📦';
+        actionText = 'Product restocked';
+        amountText = `+${item.amount} unit(s)`;
+        break;
+      case 'deleted':
+        actionIcon = '🗑️';
+        actionText = 'Product deleted';
+        break;
+    }
+    
+    return `
+      <div class="history-item ${item.action}">
+        <div class="history-icon">${actionIcon}</div>
+        <div class="history-details">
+          <div class="history-product">${item.product}</div>
+          <div class="history-action">${actionText} ${item.category ? `• ${item.category}` : ''}</div>
+          <div class="history-time">${dateString} at ${timeString}</div>
+        </div>
+        ${amountText ? `<div class="history-amount">${amountText}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function clearHistory() {
+  if (confirm('Are you sure you want to clear all history? This action cannot be undone.')) {
+    history = [];
+    localStorage.setItem('productHistory', JSON.stringify(history));
+    renderHistory();
+    showNotification('History cleared successfully', 'info');
+  }
+}
+
+// Restock Functions
+function openRestockModal(index) {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  currentRestockIndex = index;
+  const product = products[index];
+  
+  document.getElementById('restockProductName').textContent = product.title;
+  document.getElementById('currentStock').textContent = product.stock;
+  document.getElementById('restockAmount').textContent = `+${restockAmount}`;
+  document.getElementById('customRestockAmount').value = '';
+  
+  // Reset active class on buttons
+  document.querySelectorAll('.restock-buttons button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.querySelector('.restock-buttons button:nth-child(3)').classList.add('active');
+  
+  document.getElementById('restockModal').classList.add('show');
+}
+
+function closeRestockModal() {
+  document.getElementById('restockModal').classList.remove('show');
+  currentRestockIndex = null;
+}
+
+function setRestockAmount(amount) {
+  restockAmount = amount;
+  document.getElementById('restockAmount').textContent = `+${amount}`;
+  document.getElementById('customRestockAmount').value = '';
+  
+  // Update active button
+  document.querySelectorAll('.restock-buttons button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+}
+
+function setCustomRestockAmount() {
+  const customAmount = parseInt(document.getElementById('customRestockAmount').value) || 0;
+  if (customAmount > 0) {
+    restockAmount = customAmount;
+    document.getElementById('restockAmount').textContent = `+${customAmount}`;
+    
+    // Remove active class from all buttons
+    document.querySelectorAll('.restock-buttons button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+  }
+}
+
+function confirmRestock() {
+  if (currentRestockIndex === null) return;
+  
+  const oldStock = products[currentRestockIndex].stock;
+  products[currentRestockIndex].stock += restockAmount;
+  products[currentRestockIndex].sold = products[currentRestockIndex].stock === 0;
+  
+  // Add to history
+  addHistory('restocked', products[currentRestockIndex].title, restockAmount, products[currentRestockIndex].category);
+  
+  render();
+  localStorage.setItem('products', JSON.stringify(products));
+  
+  // Update bulk delete button visibility
+  updateBulkDeleteButton();
+  
+  showNotification(`Restocked ${restockAmount} items of ${products[currentRestockIndex].title}`, 'success');
+  closeRestockModal();
+}
+
+// Product Modal Functions
+function openProductModal() {
+  if (!isAdmin) {
+    showNotification('Admin access required! Only admin can add products.', 'error');
+    return;
+  }
+  
+  document.getElementById('modalTitle').textContent = editIndex !== null ? 'Edit Product' : 'Add New Product';
+  document.getElementById('productModal').classList.add('show');
+  
+  // Clear form if not editing
+  if (editIndex === null) {
+    clearProductForm();
+  }
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('show');
+  editIndex = null;
+  uploadedImages = [];
+  storageItems = 1;
+  clearProductForm();
+}
+
+function clearProductForm() {
+  document.getElementById('title').value = '';
+  document.getElementById('brand').value = '';
+  document.getElementById('cat').value = '';
+  document.getElementById('price').value = '';
+  document.getElementById('discount').value = '';
+  document.getElementById('stock').value = '';
+  document.getElementById('imagePreviews').innerHTML = '';
+  uploadedImages = [];
+  
+  // Reset condition to "New"
+  document.getElementById('conditionNew').checked = true;
+  
+  // Hide specs section
+  document.getElementById('specsSection').style.display = 'none';
+  
+  // Clear custom specs
+  const container = document.getElementById('customSpecsContainer');
+  container.innerHTML = '';
+  addCustomSpec(); // Add one empty row
+  
+  // Reset stock indicator
+  const stockIndicator = document.getElementById('stockIndicator');
+  if (stockIndicator) {
+    stockIndicator.textContent = "In Stock";
+    stockIndicator.className = "stock-indicator in-stock";
+  }
+  
+  // Reset discount indicator
+  const discountIndicator = document.getElementById('discountIndicator');
+  if (discountIndicator) {
+    discountIndicator.textContent = "No Discount";
+    discountIndicator.className = "discount-indicator";
+  }
+}
+
+// Get specifications from form
+function getSpecsFromForm() {
+  const category = document.getElementById('cat').value;
+  const specs = {};
+  
+  if (category === 'laptop') {
+    specs.processor = document.getElementById('processor')?.value || '';
+    specs.generation = document.getElementById('generation')?.value || '';
+    specs.ramType = document.getElementById('ramType')?.value || '';
+    specs.ramSize = document.getElementById('ramSize')?.value || '';
+    
+    // Get storage configuration
+    const storageItems = document.querySelectorAll('.multi-select-item');
+    specs.storage = [];
+    storageItems.forEach(item => {
+      const type = item.querySelector('.storageTypeCustom')?.value;
+      const size = item.querySelector('.storageSizeCustom')?.value;
+      if (type && size) {
+        specs.storage.push({ type, size });
+      }
+    });
+    
+    specs.batteryLife = document.getElementById('batteryLife')?.value || '';
+    specs.screenSize = document.getElementById('screenSize')?.value || '';
+    specs.screenQuality = document.getElementById('screenQuality')?.value || '';
+    specs.refreshRate = document.getElementById('refreshRateLaptop')?.value || '';
+    specs.touchScreen = document.getElementById('touchScreen')?.value || '';
+    specs.integratedGPU = document.getElementById('integratedGPU')?.value || '';
+    specs.dedicatedGPU = document.getElementById('dedicatedGPU')?.value || '';
+    
+  } else if (category === 'desktop') {
+    specs.processor = document.getElementById('processor')?.value || '';
+    specs.generation = document.getElementById('generation')?.value || '';
+    specs.ramType = document.getElementById('ramType')?.value || '';
+    specs.ramSize = document.getElementById('ramSize')?.value || '';
+    
+    // Get storage configuration
+    const storageItems = document.querySelectorAll('.multi-select-item');
+    specs.storage = [];
+    storageItems.forEach(item => {
+      const type = item.querySelector('.storageTypeCustom')?.value;
+      const size = item.querySelector('.storageSizeCustom')?.value;
+      if (type && size) {
+        specs.storage.push({ type, size });
+      }
+    });
+    
+    specs.gpu = document.getElementById('gpu')?.value || '';
+    specs.psu = document.getElementById('psu')?.value || '';
+    specs.caseSize = document.getElementById('caseSize')?.value || '';
+    
+  } else if (category === 'printer') {
+    specs.printerType = document.getElementById('printerType')?.value || '';
+    specs.printTechnology = document.getElementById('printTechnology')?.value || '';
+    specs.printSpeed = document.getElementById('printSpeed')?.value || '';
+    specs.paperSize = document.getElementById('paperSize')?.value || '';
+    specs.connectivity = document.getElementById('connectivity')?.value || '';
+    specs.duplex = document.getElementById('duplex')?.value || '';
+    specs.inkType = document.getElementById('inkType')?.value || '';
+    specs.resolution = document.getElementById('resolution')?.value || '';
+  } else if (category === 'monitor') {
+    specs.screenSize = document.getElementById('screenSizeMonitor')?.value || '';
+    specs.screenQuality = document.getElementById('screenQualityMonitor')?.value || '';
+    specs.refreshRate = document.getElementById('refreshRateMonitor')?.value || '';
+    specs.panelType = document.getElementById('panelType')?.value || '';
+    specs.responseTime = document.getElementById('responseTime')?.value || '';
+    specs.curved = document.getElementById('curved')?.value || '';
+    specs.hdr = document.getElementById('hdr')?.value || '';
+    specs.connectivity = document.getElementById('connectivityMonitor')?.value || '';
+    specs.aspectRatio = document.getElementById('aspectRatio')?.value || '';
+    specs.syncTechnology = document.getElementById('syncTechnology')?.value || '';
+  } else if (category === 'tablet') {
+    specs.processor = document.getElementById('tabletProcessor')?.value || '';
+    specs.ramSize = document.getElementById('tabletRamSize')?.value || '';
+    specs.storage = document.getElementById('tabletStorage')?.value || '';
+    specs.screenSize = document.getElementById('tabletScreenSize')?.value || '';
+    specs.screenType = document.getElementById('tabletScreenType')?.value || '';
+    specs.touchScreen = document.getElementById('tabletTouch')?.value || '';
+    specs.stylusSupport = document.getElementById('tabletStylus')?.value || '';
+    specs.connectivity = document.getElementById('tabletConnectivity')?.value || '';
+    specs.os = document.getElementById('tabletOs')?.value || '';
+    specs.batteryLife = document.getElementById('tabletBattery')?.value || '';
+  } else if (category === 'minidesktop') {
+    specs.processor = document.getElementById('miniProcessor')?.value || '';
+    specs.generation = document.getElementById('miniGeneration')?.value || '';
+    specs.ramType = document.getElementById('miniRamType')?.value || '';
+    specs.ramSize = document.getElementById('miniRamSize')?.value || '';
+    specs.storageType = document.getElementById('miniStorageType')?.value || '';
+    specs.storageSize = document.getElementById('miniStorageSize')?.value || '';
+    specs.graphics = document.getElementById('miniGraphics')?.value || '';
+    specs.formFactor = document.getElementById('miniFormFactor')?.value || '';
+    specs.ports = document.getElementById('miniPorts')?.value || '';
+    specs.cooling = document.getElementById('miniCooling')?.value || '';
+    specs.power = document.getElementById('miniPower')?.value || '';
+    specs.mounting = document.getElementById('miniMounting')?.value || '';
+  } else if (category === 'allinone') {
+    specs.processor = document.getElementById('aioProcessor')?.value || '';
+    specs.generation = document.getElementById('aioGeneration')?.value || '';
+    specs.ramType = document.getElementById('aioRamType')?.value || '';
+    specs.ramSize = document.getElementById('aioRamSize')?.value || '';
+    specs.storageType = document.getElementById('aioStorageType')?.value || '';
+    specs.storageSize = document.getElementById('aioStorageSize')?.value || '';
+    specs.screenSize = document.getElementById('aioScreenSize')?.value || '';
+    specs.screenQuality = document.getElementById('aioScreenQuality')?.value || '';
+    specs.gpu = document.getElementById('aioGpu')?.value || '';
+    specs.touchScreen = document.getElementById('aioTouch')?.value || '';
+    specs.webcam = document.getElementById('aioWebcam')?.value || '';
+    specs.speakers = document.getElementById('aioSpeakers')?.value || '';
+  }
+  
+  return specs;
+}
+
+// Product CRUD Functions
+function saveProduct() {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    closeProductModal();
+    return;
+  }
+  
+  const title = document.getElementById('title').value.trim();
+  const brand = document.getElementById('brand').value;
+  const category = document.getElementById('cat').value;
+  const condition = document.querySelector('input[name="condition"]:checked')?.value || 'new';
+  const price = parseFloat(document.getElementById('price').value);
+  const discount = parseFloat(document.getElementById('discount').value) || 0;
+  const stock = parseInt(document.getElementById('stock').value);
+  
+  // Validation
+  if (!title || !brand || !category) {
+    showNotification('Please fill all required fields!', 'error');
+    return;
+  }
+  
+  if (isNaN(price) || price <= 0) {
+    showNotification('Please enter a valid price!', 'error');
+    return;
+  }
+  
+  if (discount < 0 || discount > 100) {
+    showNotification('Discount must be between 0 and 100!', 'error');
+    return;
+  }
+  
+  if (isNaN(stock) || stock < 0) {
+    showNotification('Please enter a valid stock quantity!', 'error');
+    return;
+  }
+  
+  if (uploadedImages.length === 0 && (editIndex === null || !products[editIndex]?.images || products[editIndex].images.length === 0)) {
+    showNotification('Please upload at least one image!', 'error');
+    return;
+  }
+  
+  // Get specifications
+  const specs = getSpecsFromForm();
+  const customSpecs = getCustomSpecsFromForm();
+  
+  const product = {
+    images: uploadedImages.length > 0 ? uploadedImages : (products[editIndex]?.images || []),
+    title,
+    brand,
+    category,
+    condition,
+    price: price.toFixed(2),
+    discount: discount,
+    stock,
+    sold: stock === 0,
+    specs,
+    customSpecs
+  };
+  
+  if (editIndex !== null) {
+    // Editing existing product
+    const oldProduct = products[editIndex];
+    products[editIndex] = product;
+    
+    // Add to history if stock changed
+    if (oldProduct.stock !== product.stock) {
+      const amount = product.stock - oldProduct.stock;
+      if (amount > 0) {
+        addHistory('restocked', product.title, amount, product.category);
+      }
+    }
+    
+    showNotification('Product updated successfully!', 'success');
+  } else {
+    // Adding new product
+    products.push(product);
+    addHistory('added', title, stock, category);
+    showNotification('Product added successfully!', 'success');
+  }
+  
+  closeProductModal();
+  loadBrandFilters();
+  render();
+  localStorage.setItem('products', JSON.stringify(products));
+  
+  // Update bulk delete button visibility
+  updateBulkDeleteButton();
+}
+
+function updateBulkDeleteButton() {
+  const bulkDeleteBtn = document.getElementById('bulkDeleteBtn');
+  const hasSoldItems = products.some(p => p.stock === 0);
+  if (hasSoldItems) {
+    bulkDeleteBtn.classList.add('show');
+  } else {
+    bulkDeleteBtn.classList.remove('show');
+  }
+}
+
+function editProduct(index) {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  editIndex = index;
+  const product = products[index];
+  
+  document.getElementById('title').value = product.title;
+  document.getElementById('brand').value = product.brand || '';
+  document.getElementById('cat').value = product.category;
+  document.getElementById('price').value = product.price;
+  document.getElementById('discount').value = product.discount || 0;
+  document.getElementById('stock').value = product.stock;
+  
+  // Set condition radio button
+  const condition = product.condition || 'new';
+  if (condition === 'like-new') {
+    document.getElementById('conditionLikeNew').checked = true;
+  } else if (condition === 'moderately-used') {
+    document.getElementById('conditionModeratelyUsed').checked = true;
+  } else if (condition === 'used') {
+    // For backward compatibility, map old "used" to "like-new"
+    document.getElementById('conditionLikeNew').checked = true;
+  } else {
+    document.getElementById('conditionNew').checked = true;
+  }
+  
+  // Load images
+  uploadedImages = product.images || [];
+  updateImagePreviews();
+  
+  // Update discount price
+  updateDiscountPrice();
+  
+  // Update stock indicator
+  updateStockIndicator();
+  
+  // Load custom specs
+  if (product.customSpecs) {
+    loadCustomSpecsIntoForm(product.customSpecs);
+  }
+  
+  openProductModal();
+}
+
+function sellOneProduct(index) {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  if (products[index].stock > 0) {
+    products[index].stock -= 1;
+    products[index].sold = products[index].stock === 0;
+    
+    // Add to history
+    addHistory('sold', products[index].title, 1, products[index].category);
+    
+    render();
+    localStorage.setItem('products', JSON.stringify(products));
+    
+    // Update bulk delete button visibility
+    updateBulkDeleteButton();
+    
+    showNotification(`One ${products[index].title} sold! Remaining: ${products[index].stock}`, 'success');
+  } else {
+    showNotification('Product is out of stock!', 'error');
+  }
+}
+
+function deleteProduct(index) {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  const product = products[index];
+  
+  if (confirm('Are you sure you want to delete this product?')) {
+    // Add to history before deleting
+    addHistory('deleted', product.title, null, product.category);
+    
+    products.splice(index, 1);
+    render();
+    localStorage.setItem('products', JSON.stringify(products));
+    showNotification('Product deleted!', 'info');
+  }
+}
+
+function deleteOutOfStock() {
+  if (!isAdmin) {
+    showNotification('Admin access required!', 'error');
+    return;
+  }
+  
+  const outOfStockProducts = products.filter(p => p.stock === 0);
+  const outOfStockCount = outOfStockProducts.length;
+  
+  if (outOfStockCount === 0) {
+    showNotification('No out-of-stock products to delete!', 'info');
+    return;
+  }
+  
+  if (confirm(`Delete ${outOfStockCount} out-of-stock product(s)?`)) {
+    // Add to history for each deleted product
+    outOfStockProducts.forEach(product => {
+      addHistory('deleted', product.title, null, product.category);
+    });
+    
+    products = products.filter(p => p.stock > 0);
+    render();
+    localStorage.setItem('products', JSON.stringify(products));
+    
+    // Hide bulk delete button after deletion
+    const bulkDeleteBtn = document.getElementById('bulkDeleteBtn');
+    bulkDeleteBtn.classList.remove('show');
+    
+    showNotification(`Deleted ${outOfStockCount} out-of-stock product(s)`, 'success');
+  }
+}
+
+// Render Products - MODIFIED to show custom specifications
+function render() {
+  const grid = document.getElementById('productGrid');
+  const productCount = document.getElementById('productCount');
+  
+  // Filter products based on all filters
+  let filteredProducts = products;
+  
+  // Apply search query filter
+  if (searchQuery) {
+    filteredProducts = filteredProducts.filter(product => {
+      const searchFields = [
+        product.title?.toLowerCase(),
+        product.brand?.toLowerCase(),
+        product.category?.toLowerCase(),
+        product.condition?.toLowerCase(),
+        product.specs?.processor?.toLowerCase(),
+        product.specs?.model?.toLowerCase(),
+        product.specs?.brand?.toLowerCase()
+      ].filter(Boolean);
+      
+      return searchFields.some(field => field.includes(searchQuery));
+    });
+  }
+  
+  // Apply category filter
+  if (currentCategoryFilter !== 'all') {
+    filteredProducts = filteredProducts.filter(p => p.category === currentCategoryFilter);
+  }
+  
+  // Apply brand filter
+  if (currentBrandFilter !== 'all') {
+    filteredProducts = filteredProducts.filter(p => p.brand === currentBrandFilter);
+  }
+  
+  // Apply price filter
+  if (priceFilter.min !== null) {
+    filteredProducts = filteredProducts.filter(p => parseFloat(p.price) >= priceFilter.min);
+  }
+  if (priceFilter.max !== null) {
+    filteredProducts = filteredProducts.filter(p => parseFloat(p.price) <= priceFilter.max);
+  }
+  
+  // Apply dynamic filters
+  Object.keys(dynamicFilters).forEach(filterType => {
+    const filterValue = dynamicFilters[filterType];
+    if (filterValue) {
+      filteredProducts = filteredProducts.filter(product => {
+        if (filterType === 'processor') {
+          return product.specs?.processor?.includes(filterValue);
+        } else if (filterType === 'ram') {
+          return product.specs?.ramSize?.includes(filterValue);
+        } else if (filterType === 'printerType') {
+          return product.specs?.printerType === filterValue;
+        } else if (filterType === 'inkType') {
+          return product.specs?.inkType === filterValue;
+        } else if (filterType === 'printTech') {
+          return product.specs?.printTechnology === filterValue;
+        } else if (filterType === 'condition') {
+          return product.condition === filterValue;
+        } else if (filterType === 'monitorSize') {
+          return product.specs?.screenSize === filterValue;
+        } else if (filterType === 'screenQuality') {
+          return product.specs?.screenQuality?.includes(filterValue);
+        } else if (filterType === 'refreshRate') {
+          return product.specs?.refreshRate === filterValue;
+        } else if (filterType === 'panelType') {
+          return product.specs?.panelType === filterValue;
+        } else if (filterType === 'os') {
+          return product.specs?.os === filterValue;
+        } else if (filterType === 'stylus') {
+          return product.specs?.stylusSupport === filterValue;
+        } else if (filterType === 'connectivity') {
+          return product.specs?.connectivity === filterValue;
+        } else if (filterType === 'aiosize') {
+          return product.specs?.screenSize === filterValue;
+        } else if (filterType === 'webcam') {
+          return product.specs?.webcam === filterValue;
+        }
+        return true;
+      });
+    }
+  });
+  
+  // Apply storage type filter (multiple selection)
+  if (selectedStorageTypes.length > 0) {
+    filteredProducts = filteredProducts.filter(product => {
+      if (!product.specs?.storage) return false;
+      
+      // Check if product has ANY of the selected storage types
+      return product.specs.storage.some(storage => 
+        selectedStorageTypes.includes(storage.type)
+      );
+    });
+  }
+  
+  // Apply GPU filter
+  if (selectedGPUType) {
+    filteredProducts = filteredProducts.filter(product => {
+      if (!product.specs) return false;
+      
+      if (selectedGPUType === 'integrated') {
+        // Filter by integrated GPU brand (Intel or AMD)
+        return product.specs.integratedGPU && 
+               product.specs.integratedGPU.includes(selectedGPUBrand) &&
+               (!product.specs.dedicatedGPU || product.specs.dedicatedGPU === '' || product.specs.dedicatedGPU === 'None');
+      } else if (selectedGPUType === 'dedicated') {
+        // Filter by dedicated GPU brand (NVIDIA or AMD)
+        return product.specs.dedicatedGPU && 
+               product.specs.dedicatedGPU.includes(selectedGPUBrand) &&
+               (!product.specs.integratedGPU || product.specs.integratedGPU === 'None' || product.specs.integratedGPU === '');
+      } else if (selectedGPUType === 'dual') {
+        // Filter for dual GPU (both integrated and dedicated)
+        return product.specs.integratedGPU && 
+               product.specs.integratedGPU !== 'None' &&
+               product.specs.integratedGPU !== '' &&
+               product.specs.dedicatedGPU && 
+               product.specs.dedicatedGPU !== '' &&
+               product.specs.dedicatedGPU !== 'None';
+      }
+      return true;
+    });
+  }
+  
+  // Apply touch screen filter
+  if (touchScreenFilter) {
+    filteredProducts = filteredProducts.filter(product => {
+      if (!product.specs) return false;
+      
+      if (touchScreenFilter === 'touch') {
+        return product.specs.touchScreen === 'Touch Screen';
+      } else if (touchScreenFilter === 'normal') {
+        return product.specs.touchScreen === 'Normal Screen';
+      }
+      return true;
+    });
+  }
+  
+  // Update product count
+  productCount.textContent = `${filteredProducts.length} product${filteredProducts.length !== 1 ? 's' : ''}`;
+  
+  if (filteredProducts.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--gray);">
+        <h3>No products found</h3>
+        <p>${isAdmin && currentCategoryFilter === 'all' && !searchQuery ? 'Add your first product using the Add button' : 'Try changing your search or filters'}</p>
+      </div>
+    `;
+    return;
+  }
+  
+  grid.innerHTML = filteredProducts.map((product, index) => {
+    // Find the original index in the full products array
+    const originalIndex = products.findIndex(p => p === product);
+    
+    const stock = product.stock;
+    let stockClass = "stock-indicator ";
+    let stockText = "";
+    
+    if (stock === 0) {
+      stockClass += "out-of-stock";
+      stockText = "Out of Stock";
+    } else if (stock <= 5) {
+      stockClass += "low-stock";
+      stockText = `${stock} left`;
+    } else {
+      stockClass += "in-stock";
+      stockText = `${stock} in stock`;
+    }
+    
+    const originalPrice = parseFloat(product.price);
+    const discount = product.discount || 0;
+    const hasDiscount = discount > 0;
+    const discountedPrice = hasDiscount ? originalPrice * (1 - discount / 100) : originalPrice;
+    
+    // Get product images
+    const productImages = product.images && product.images.length > 0 ? product.images : 
+                         product.img ? [product.img] : 
+                         ['https://via.placeholder.com/400x200/eee/999?text=No+Image'];
+    
+    // Store image data for carousel
+    const cardId = `card-${originalIndex}`;
+    currentProductImages[cardId] = {
+      images: productImages,
+      currentIndex: 0
+    };
+    
+    // Check if product has touch screen
+    const hasTouchScreen = product.specs && product.specs.touchScreen === 'Touch Screen';
+    
+    // Build specifications text
+    let specsHtml = '';
+    if (product.specs) {
+      specsHtml = '<div class="specs">';
+      
+      if (product.category === 'laptop') {
+        if (product.specs.processor) specsHtml += `<span><strong>Processor:</strong> ${product.specs.processor}</span>`;
+        if (product.specs.generation) specsHtml += `<span><strong>Generation:</strong> ${product.specs.generation}</span>`;
+        if (product.specs.ramType && product.specs.ramSize) specsHtml += `<span><strong>RAM:</strong> ${product.specs.ramType} ${product.specs.ramSize}</span>`;
+        if (product.specs.storage && product.specs.storage.length > 0) {
+          const storageText = product.specs.storage.map(s => `${s.type} ${s.size}`).join(' + ');
+          specsHtml += `<span><strong>Storage:</strong> ${storageText}</span>`;
+        }
+        if (product.specs.batteryLife) specsHtml += `<span><strong>Battery:</strong> ${product.specs.batteryLife}</span>`;
+        if (product.specs.screenSize) specsHtml += `<span><strong>Screen:</strong> ${product.specs.screenSize}</span>`;
+        if (product.specs.screenQuality) specsHtml += `<span><strong>Display:</strong> ${product.specs.screenQuality}</span>`;
+        if (product.specs.refreshRate) specsHtml += `<span><strong>Refresh Rate:</strong> ${product.specs.refreshRate}</span>`;
+        if (hasTouchScreen) specsHtml += `<span><strong>Screen Type:</strong> Touch Screen</span>`;
+        
+        // Display GPU information
+        if (product.specs.integratedGPU && product.specs.dedicatedGPU && product.specs.integratedGPU !== 'None') {
+          specsHtml += `<span><strong>GPU:</strong> ${product.specs.integratedGPU} + ${product.specs.dedicatedGPU}</span>`;
+        } else if (product.specs.integratedGPU && product.specs.integratedGPU !== 'None') {
+          specsHtml += `<span><strong>GPU:</strong> ${product.specs.integratedGPU}</span>`;
+        } else if (product.specs.dedicatedGPU) {
+          specsHtml += `<span><strong>GPU:</strong> ${product.specs.dedicatedGPU}</span>`;
+        }
+      }
+      else if (product.category === 'desktop') {
+        if (product.specs.processor) specsHtml += `<span><strong>Processor:</strong> ${product.specs.processor}</span>`;
+        if (product.specs.generation) specsHtml += `<span><strong>Generation:</strong> ${product.specs.generation}</span>`;
+        if (product.specs.ramType && product.specs.ramSize) specsHtml += `<span><strong>RAM:</strong> ${product.specs.ramType} ${product.specs.ramSize}</span>`;
+        if (product.specs.storage && product.specs.storage.length > 0) {
+          const storageText = product.specs.storage.map(s => `${s.type} ${s.size}`).join(' + ');
+          specsHtml += `<span><strong>Storage:</strong> ${storageText}</span>`;
+        }
+        if (product.specs.gpu) specsHtml += `<span><strong>GPU:</strong> ${product.specs.gpu}</span>`;
+        if (product.specs.psu) specsHtml += `<span><strong>PSU:</strong> ${product.specs.psu}</span>`;
+        if (product.specs.caseSize) specsHtml += `<span><strong>Case:</strong> ${product.specs.caseSize}</span>`;
+      }
+      else if (product.category === 'printer') {
+        if (product.specs.printerType) specsHtml += `<span><strong>Type:</strong> ${product.specs.printerType}</span>`;
+        if (product.specs.printTechnology) specsHtml += `<span><strong>Technology:</strong> ${product.specs.printTechnology}</span>`;
+        if (product.specs.printSpeed) specsHtml += `<span><strong>Speed:</strong> ${product.specs.printSpeed}</span>`;
+        if (product.specs.paperSize) specsHtml += `<span><strong>Paper Size:</strong> ${product.specs.paperSize}</span>`;
+        if (product.specs.connectivity) specsHtml += `<span><strong>Connectivity:</strong> ${product.specs.connectivity}</span>`;
+        if (product.specs.duplex) specsHtml += `<span><strong>Duplex:</strong> ${product.specs.duplex}</span>`;
+        if (product.specs.inkType) specsHtml += `<span><strong>Ink:</strong> ${product.specs.inkType}</span>`;
+        if (product.specs.resolution) specsHtml += `<span><strong>Resolution:</strong> ${product.specs.resolution}</span>`;
+      }
+      else if (product.category === 'monitor') {
+        if (product.specs.screenSize) specsHtml += `<span><strong>Screen:</strong> ${product.specs.screenSize}</span>`;
+        if (product.specs.screenQuality) specsHtml += `<span><strong>Resolution:</strong> ${product.specs.screenQuality}</span>`;
+        if (product.specs.refreshRate) specsHtml += `<span><strong>Refresh Rate:</strong> ${product.specs.refreshRate}</span>`;
+        if (product.specs.panelType) specsHtml += `<span><strong>Panel:</strong> ${product.specs.panelType}</span>`;
+        if (product.specs.responseTime) specsHtml += `<span><strong>Response:</strong> ${product.specs.responseTime}</span>`;
+        if (product.specs.curved) specsHtml += `<span><strong>Curved:</strong> ${product.specs.curved}</span>`;
+        if (product.specs.hdr) specsHtml += `<span><strong>HDR:</strong> ${product.specs.hdr}</span>`;
+        if (product.specs.connectivity) specsHtml += `<span><strong>Ports:</strong> ${product.specs.connectivity}</span>`;
+        if (product.specs.aspectRatio) specsHtml += `<span><strong>Aspect Ratio:</strong> ${product.specs.aspectRatio}</span>`;
+        if (product.specs.syncTechnology) specsHtml += `<span><strong>Sync:</strong> ${product.specs.syncTechnology}</span>`;
+      }
+      else if (product.category === 'tablet') {
+        if (product.specs.processor) specsHtml += `<span><strong>Processor:</strong> ${product.specs.processor}</span>`;
+        if (product.specs.ramSize) specsHtml += `<span><strong>RAM:</strong> ${product.specs.ramSize}</span>`;
+        if (product.specs.storage) specsHtml += `<span><strong>Storage:</strong> ${product.specs.storage}</span>`;
+        if (product.specs.screenSize) specsHtml += `<span><strong>Screen:</strong> ${product.specs.screenSize}</span>`;
+        if (product.specs.screenType) specsHtml += `<span><strong>Display:</strong> ${product.specs.screenType}</span>`;
+        if (hasTouchScreen) specsHtml += `<span><strong>Screen Type:</strong> Touch Screen</span>`;
+        if (product.specs.stylusSupport) specsHtml += `<span><strong>Stylus:</strong> ${product.specs.stylusSupport}</span>`;
+        if (product.specs.connectivity) specsHtml += `<span><strong>Connectivity:</strong> ${product.specs.connectivity}</span>`;
+        if (product.specs.os) specsHtml += `<span><strong>OS:</strong> ${product.specs.os}</span>`;
+        if (product.specs.batteryLife) specsHtml += `<span><strong>Battery:</strong> ${product.specs.batteryLife}</span>`;
+      }
+      else if (product.category === 'minidesktop') {
+        if (product.specs.processor) specsHtml += `<span><strong>Processor:</strong> ${product.specs.processor}</span>`;
+        if (product.specs.generation) specsHtml += `<span><strong>Generation:</strong> ${product.specs.generation}</span>`;
+        if (product.specs.ramType && product.specs.ramSize) specsHtml += `<span><strong>RAM:</strong> ${product.specs.ramType} ${product.specs.ramSize}</span>`;
+        if (product.specs.storageType && product.specs.storageSize) specsHtml += `<span><strong>Storage:</strong> ${product.specs.storageType} ${product.specs.storageSize}</span>`;
+        if (product.specs.graphics) specsHtml += `<span><strong>Graphics:</strong> ${product.specs.graphics}</span>`;
+        if (product.specs.formFactor) specsHtml += `<span><strong>Form Factor:</strong> ${product.specs.formFactor}</span>`;
+        if (product.specs.ports) specsHtml += `<span><strong>Ports:</strong> ${product.specs.ports}</span>`;
+        if (product.specs.cooling) specsHtml += `<span><strong>Cooling:</strong> ${product.specs.cooling}</span>`;
+        if (product.specs.power) specsHtml += `<span><strong>Power:</strong> ${product.specs.power}</span>`;
+        if (product.specs.mounting) specsHtml += `<span><strong>Mounting:</strong> ${product.specs.mounting}</span>`;
+      }
+      else if (product.category === 'allinone') {
+        if (product.specs.processor) specsHtml += `<span><strong>Processor:</strong> ${product.specs.processor}</span>`;
+        if (product.specs.generation) specsHtml += `<span><strong>Generation:</strong> ${product.specs.generation}</span>`;
+        if (product.specs.ramType && product.specs.ramSize) specsHtml += `<span><strong>RAM:</strong> ${product.specs.ramType} ${product.specs.ramSize}</span>`;
+        if (product.specs.storageType && product.specs.storageSize) specsHtml += `<span><strong>Storage:</strong> ${product.specs.storageType} ${product.specs.storageSize}</span>`;
+        if (product.specs.screenSize) specsHtml += `<span><strong>Screen:</strong> ${product.specs.screenSize}</span>`;
+        if (product.specs.screenQuality) specsHtml += `<span><strong>Display:</strong> ${product.specs.screenQuality}</span>`;
+        if (product.specs.gpu) specsHtml += `<span><strong>Graphics:</strong> ${product.specs.gpu}</span>`;
+        if (hasTouchScreen) specsHtml += `<span><strong>Screen Type:</strong> Touch Screen</span>`;
+        if (product.specs.webcam) specsHtml += `<span><strong>Webcam:</strong> ${product.specs.webcam}</span>`;
+        if (product.specs.speakers) specsHtml += `<span><strong>Audio:</strong> ${product.specs.speakers}</span>`;
+      }
+      
+      specsHtml += '</div>';
+    }
+    
+    // Add custom specifications if they exist
+    if (product.customSpecs && product.customSpecs.length > 0) {
+      specsHtml += '<div class="specs" style="margin-top: 0.5rem;">';
+      product.customSpecs.forEach(spec => {
+        specsHtml += `<span><strong>${spec.label}:</strong> ${spec.value}</span>`;
+      });
+      specsHtml += '</div>';
+    }
+    
+    return `
+    <div class="card ${product.stock === 0 ? 'sold' : ''}" id="${cardId}" 
+         data-product-index="${originalIndex}"
+         onclick="handleCardClick(event, ${originalIndex})">
+      ${hasDiscount ? `<div class="discount-badge">-${discount}%</div>` : ''}
+      ${product.condition === 'new' ? `<div class="new-badge">New</div>` : ''}
+      ${product.condition === 'like-new' ? `<div class="used-badge">Like New</div>` : ''}
+      ${product.condition === 'moderately-used' ? `<div class="used-badge" style="background: #FF9800;">Moderately Used</div>` : ''}
+      ${product.condition === 'used' ? `<div class="used-badge">Like New</div>` : ''}
+      ${hasTouchScreen ? `<div class="touch-badge">Touch Screen</div>` : ''}
+      <div class="card-image-container">
+        <img class="card-image" id="cardImage-${cardId}" src="${productImages[0]}" 
+             alt="${product.title}" 
+             onerror="this.src='https://via.placeholder.com/400x200/eee/999?text=Image+Error'">
+        ${productImages.length > 1 ? `
+          <button class="image-nav prev" onclick="event.stopPropagation(); prevImage('${cardId}', ${originalIndex})">‹</button>
+          <button class="image-nav next" onclick="event.stopPropagation(); nextImage('${cardId}', ${originalIndex})">›</button>
+          <div class="image-counter" id="imageCounter-${cardId}">1/${productImages.length}</div>
+        ` : ''}
+      </div>
+      <div class="info">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <span class="badge">${product.category}</span>
+          <span style="font-size: 0.8rem; color: var(--gray); font-weight: 600;">${product.brand || ''}</span>
+        </div>
+        <h3>${product.title}</h3>
+        ${specsHtml}
+        
+        <!-- Price and Stock Row -->
+        <div class="price-stock-row">
+          <div class="price-wrapper">
+            ${hasDiscount ? `
+              <div class="discounted-price">
+                <span class="currency">MAD</span> ${discountedPrice.toFixed(2)}
+              </div>
+              <div class="original-price">${originalPrice.toFixed(2)}</div>
+            ` : `
+              <div class="discounted-price">
+                <span class="currency">MAD</span> ${originalPrice.toFixed(2)}
+              </div>
+            `}
+          </div>
+          <span class="${stockClass}">${stockText}</span>
+        </div>
+        
+        <!-- WhatsApp Button -->
+        <button class="whatsapp-btn" onclick="event.stopPropagation(); window.open('https://wa.me/message/THJVASAIJ23DH1?text=${encodeURIComponent('Hi, I\'m interested in: ' + product.title)}', '_blank')">
+          <i class="fab fa-whatsapp"></i> Contact via WhatsApp
+        </button>
+        
+        <!-- Admin Actions -->
+        <div class="actions ${isAdmin ? 'show' : 'hidden'}">
+          ${product.stock === 0 ? `
+            <button class="restock-btn" onclick="event.stopPropagation(); openRestockModal(${originalIndex})" title="Restock">
+              <i class="fas fa-box"></i> Restock
+            </button>
+          ` : `
+            <button class="sell-btn" onclick="event.stopPropagation(); sellOneProduct(${originalIndex})" title="Sell One">
+              <i class="fas fa-shopping-cart"></i> Sell One
+            </button>
+          `}
+          <button onclick="event.stopPropagation(); editProduct(${originalIndex})" title="Edit">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button onclick="event.stopPropagation(); deleteProduct(${originalIndex})" title="Delete">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    `;
+  }).join('');
+}
+
+// Handle card click for navigation to product details
+function handleCardClick(event, productIndex) {
+  // Don't navigate if clicking on buttons or specific elements
+  if (event.target.tagName === 'BUTTON' || 
+      event.target.closest('button') || 
+      event.target.closest('.image-nav') ||
+      event.target.closest('.whatsapp-btn') ||
+      event.target.closest('.actions')) {
+    return;
+  }
+  
+  // Navigate to product details page
+  window.location.href = `product-details.html?id=${productIndex}`;
+}
+
+// Notification System
+function showNotification(message, type = 'info') {
+  // Remove existing notification
+  const existing = document.querySelector('.notification');
+  if (existing) existing.remove();
+  
+  const notification = document.createElement('div');
+  notification.className = `notification ${type}`;
+  notification.innerHTML = `
+    <span>${message}</span>
+    <button onclick="this.parentElement.remove()">×</button>
+  `;
+  
+  document.body.appendChild(notification);
+  
+  // Auto-remove after 4 seconds
+  setTimeout(() => {
+    if (notification.parentElement) {
+      notification.style.animation = 'slideOutRight 0.3s ease';
+      setTimeout(() => notification.remove(), 300);
+    }
+  }, 4000);
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+  const loginModal = document.getElementById('passwordModal');
+  const productModal = document.getElementById('productModal');
+  const restockModal = document.getElementById('restockModal');
+  const historyModal = document.getElementById('historyModal');
+  
+  if (event.target === loginModal) {
+    closePasswordModal();
+  }
+  if (event.target === productModal) {
+    closeProductModal();
+  }
+  if (event.target === restockModal) {
+    closeRestockModal();
+  }
+  if (event.target === historyModal) {
+    closeHistoryModal();
+  }
+}
+</script>
+
+</body>
+</html>

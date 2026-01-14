@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | TTN Electronics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --red: #E53935;
+  --black: #212121;
+  --gray: #757575;
+  --light: #F5F5F5;
+  --white: #fff;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --outline-color: rgba(0, 0, 0, 0.1);
+  --sidebar-width: 280px;
+}
+
+* { 
+  box-sizing: border-box; 
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--light);
+  color: var(--black);
+  transition: var(--transition);
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  font-weight: 900;
+  color: var(--red);
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.tagline {
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background: var(--light);
+  color: var(--red);
+}
+
+/* Back to Products Button */
+.back-btn {
+  background: var(--light);
+  border: 1px solid #ddd;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--black);
+}
+
+.back-btn:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  color: var(--gray);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--red);
+}
+
+.breadcrumb i {
+  font-size: 0.8rem;
+}
+
+/* Product Container */
+.product-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  margin-bottom: 3rem;
+  border: 3px solid var(--outline-color);
+  transition: var(--transition);
+}
+
+.product-container:hover {
+  border-color: rgba(229, 57, 53, 0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Product Image Gallery */
+.product-image-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--light);
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+  cursor: zoom-in;
+}
+
+.image-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.image-nav:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.image-nav.prev {
+  left: 20px;
+}
+
+.image-nav.next {
+  right: 20px;
+}
+
+.image-counter {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.image-thumbnails {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.thumbnail {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.thumbnail:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.thumbnail.active {
+  border-color: var(--red);
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Product Info */
+.product-info h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+.product-badges {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--light);
+  color: var(--gray);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.category-badge {
+  background: var(--red);
+  color: white;
+}
+
+.condition-badge {
+  background: #FF9800;
+  color: white;
+}
+
+.new-badge {
+  background: #4CAF50;
+  color: white;
+}
+
+.used-badge {
+  background: #FF9800;
+  color: white;
+}
+
+.touch-badge {
+  background: #2196F3;
+  color: white;
+}
+
+/* Stock Status */
+.stock-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.stock-status.in-stock {
+  color: #4CAF50;
+}
+
+.stock-status.low-stock {
+  color: #ff9800;
+}
+
+.stock-status.out-of-stock {
+  color: #f44336;
+}
+
+/* Price */
+.price-section {
+  background: var(--light);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.original-price {
+  color: var(--gray);
+  text-decoration: line-through;
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.discounted-price {
+  color: var(--red);
+  font-weight: 800;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.discounted-price .currency {
+  font-size: 1.2rem;
+  color: var(--gray);
+  font-weight: 600;
+}
+
+.discount-badge {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-left: 1rem;
+  vertical-align: middle;
+}
+
+/* Specifications */
+.specifications {
+  margin-bottom: 2.5rem;
+}
+
+.specifications h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.specifications h3 i {
+  color: var(--red);
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  background: var(--light);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-label {
+  color: var(--gray);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.spec-value {
+  color: var(--black);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  width: 100%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+}
+
+.whatsapp-btn:hover {
+  background: #128C7E;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+/* Related Products Section */
+.related-products {
+  margin-top: 3rem;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.section-title i {
+  color: var(--red);
+}
+
+.section-subtitle {
+  color: var(--gray);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  border: 3px solid var(--outline-color);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  border-color: rgba(229, 57, 53, 0.3);
+}
+
+.card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: var(--light);
+  border-bottom: 1px solid #eee;
+}
+
+.card-info {
+  padding: 1.5rem;
+}
+
+.card-category {
+  background: var(--light);
+  color: var(--gray);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.card-title {
+  color: var(--black);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 3.2em;
+}
+
+.card-price {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.card-price .currency {
+  font-size: 1rem;
+  color: var(--gray);
+}
+
+.view-btn {
+  background: var(--light);
+  color: var(--black);
+  border: none;
+  padding: 0.8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.view-btn:hover {
+  background: var(--red);
+  color: white;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.modal-image {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.close-modal:hover {
+  background: rgba(0,0,0,0.9);
+  transform: scale(1.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .product-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .product-image-container {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 0 1rem;
+  }
+  
+  .product-container {
+    padding: 1.5rem;
+  }
+  
+  .product-info h1 {
+    font-size: 1.8rem;
+  }
+  
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .image-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  nav {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .discounted-price {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-info h1 {
+    font-size: 1.5rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .thumbnail {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .product-image-container {
+    height: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <div class="logo">TTN</div>
+    <div class="tagline">Electronic Shop</div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="location.html">Location</a>
+  </nav>
+  
+  <a href="products.html" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Products
+  </a>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="products.html">Products</a>
+    <i class="fas fa-chevron-right"></i>
+    <span id="breadcrumbCategory">Laptops</span>
+    <i class="fas fa-chevron-right"></i>
+    <span id="breadcrumbProduct">Product Details</span>
+  </div>
+  
+  <!-- Product Container -->
+  <div class="product-container" id="productContainer">
+    <!-- Product Images -->
+    <div class="product-images">
+      <div class="product-image-container">
+        <img class="main-image" id="mainImage" src="" alt="Product Image">
+        <button class="image-nav prev" id="prevImage">‹</button>
+        <button class="image-nav next" id="nextImage">›</button>
+        <div class="image-counter" id="imageCounter">1/1</div>
+      </div>
+      <div class="image-thumbnails" id="imageThumbnails">
+        <!-- Thumbnails will be generated here -->
+      </div>
+    </div>
+    
+    <!-- Product Information -->
+    <div class="product-info">
+      <h1 id="productTitle">Product Title</h1>
+      
+      <div class="product-badges" id="productBadges">
+        <!-- Badges will be generated here -->
+      </div>
+      
+      <div class="stock-status" id="stockStatus">
+        <i class="fas fa-box"></i>
+        <span id="stockText">In Stock</span>
+      </div>
+      
+      <div class="price-section">
+        <div class="original-price" id="originalPrice" style="display: none;">
+          MAD <span id="originalPriceValue">0.00</span>
+        </div>
+        <div class="discounted-price">
+          <span class="currency">MAD</span>
+          <span id="currentPrice">0.00</span>
+          <span class="discount-badge" id="discountBadge" style="display: none;">-0%</span>
+        </div>
+      </div>
+      
+      <div class="specifications">
+        <h3><i class="fas fa-list-alt"></i> Specifications</h3>
+        <div class="spec-grid" id="specGrid">
+          <!-- Specifications will be generated here -->
+        </div>
+      </div>
+      
+      <button class="whatsapp-btn" id="whatsappBtn">
+        <i class="fab fa-whatsapp"></i> Contact via WhatsApp
+      </button>
+    </div>
+  </div>
+  
+  <!-- Compatible Products -->
+  <div class="related-products" id="compatibleSection" style="display: none;">
+    <h2 class="section-title"><i class="fas fa-puzzle-piece"></i> Compatible Accessories</h2>
+    <p class="section-subtitle">Recommended accessories that work perfectly with this product</p>
+    <div class="products-grid" id="compatibleGrid">
+      <!-- Compatible products will be loaded here -->
+    </div>
+  </div>
+  
+  <!-- Similar Products -->
+  <div class="related-products">
+    <h2 class="section-title"><i class="fas fa-th-large"></i> Similar Products</h2>
+    <p class="section-subtitle">Other products you might be interested in</p>
+    <div class="products-grid" id="similarGrid">
+      <!-- Similar products will be loaded here -->
+    </div>
+  </div>
+</main>
+
+<!-- Image Modal -->
+<div class="modal" id="imageModal">
+  <div class="modal-content">
+    <img class="modal-image" id="modalImage" src="" alt="Full Size Image">
+    <button class="close-modal" id="closeModal">×</button>
+  </div>
+</div>
+
+<script>
+// Global Variables
+let currentProduct = null;
+let currentImageIndex = 0;
+let allProducts = JSON.parse(localStorage.getItem("products")) || [];
+let similarProducts = [];
+let compatibleProducts = [];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  // Get product ID from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const productId = urlParams.get('id');
+  
+  if (productId) {
+    loadProductDetails(productId);
+  } else {
+    // Redirect to products page if no product ID
+    window.location.href = 'products.html';
+  }
+  
+  // Setup event listeners
+  setupEventListeners();
+});
+
+// Setup event listeners
+function setupEventListeners() {
+  // Image navigation
+  document.getElementById('prevImage').addEventListener('click', showPrevImage);
+  document.getElementById('nextImage').addEventListener('click', showNextImage);
+  
+  // Main image click for modal
+  document.getElementById('mainImage').addEventListener('click', openImageModal);
+  
+  // Modal close
+  document.getElementById('closeModal').addEventListener('click', closeImageModal);
+  
+  // Modal close on background click
+  document.getElementById('imageModal').addEventListener('click', function(e) {
+    if (e.target === this) closeImageModal();
+  });
+  
+  // WhatsApp button
+  document.getElementById('whatsappBtn').addEventListener('click', openWhatsApp);
+  
+  // Keyboard navigation for images
+  document.addEventListener('keydown', function(e) {
+    if (document.getElementById('imageModal').classList.contains('show')) {
+      if (e.key === 'ArrowLeft') showPrevImage();
+      if (e.key === 'ArrowRight') showNextImage();
+      if (e.key === 'Escape') closeImageModal();
+    }
+  });
+}
+
+// Load product details
+function loadProductDetails(productId) {
+  // Find product by ID (we'll use index as ID for now)
+  const productIndex = parseInt(productId);
+  
+  if (productIndex >= 0 && productIndex < allProducts.length) {
+    currentProduct = allProducts[productIndex];
+    displayProductDetails();
+    loadSimilarProducts(productIndex);
+    loadCompatibleProducts(currentProduct.category, currentProduct.brand);
+  } else {
+    // Product not found
+    document.getElementById('productContainer').innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--gray);">
+        <h2>Product Not Found</h2>
+        <p>The product you're looking for doesn't exist or has been removed.</p>
+        <a href="products.html" class="back-btn" style="margin-top: 2rem; display: inline-flex;">
+          <i class="fas fa-arrow-left"></i> Back to Products
+        </a>
+      </div>
+    `;
+  }
+}
+
+// Display product details
+function displayProductDetails() {
+  if (!currentProduct) return;
+  
+  // Set breadcrumb
+  document.getElementById('breadcrumbCategory').textContent = 
+    currentProduct.category.charAt(0).toUpperCase() + currentProduct.category.slice(1);
+  document.getElementById('breadcrumbProduct').textContent = currentProduct.title;
+  
+  // Set title
+  document.getElementById('productTitle').textContent = currentProduct.title;
+  
+  // Set badges
+  const badgesContainer = document.getElementById('productBadges');
+  let badgesHTML = '';
+  
+  // Category badge
+  badgesHTML += `<span class="badge category-badge">${currentProduct.category}</span>`;
+  
+  // Condition badge
+  if (currentProduct.condition === 'new') {
+    badgesHTML += `<span class="badge new-badge">New</span>`;
+  } else if (currentProduct.condition === 'like-new') {
+    badgesHTML += `<span class="badge used-badge">Like New</span>`;
+  } else if (currentProduct.condition === 'moderately-used') {
+    badgesHTML += `<span class="badge used-badge" style="background: #FF9800;">Moderately Used</span>`;
+  }
+  
+  // Touch screen badge
+  if (currentProduct.specs && currentProduct.specs.touchScreen === 'Touch Screen') {
+    badgesHTML += `<span class="badge touch-badge">Touch Screen</span>`;
+  }
+  
+  badgesContainer.innerHTML = badgesHTML;
+  
+  // Set stock status
+  const stockStatus = document.getElementById('stockStatus');
+  const stockText = document.getElementById('stockText');
+  
+  if (currentProduct.stock === 0) {
+    stockStatus.className = 'stock-status out-of-stock';
+    stockText.textContent = 'Out of Stock';
+  } else if (currentProduct.stock <= 5) {
+    stockStatus.className = 'stock-status low-stock';
+    stockText.textContent = `${currentProduct.stock} left in stock`;
+  } else {
+    stockStatus.className = 'stock-status in-stock';
+    stockText.textContent = `${currentProduct.stock} in stock`;
+  }
+  
+  // Set price
+  const originalPrice = parseFloat(currentProduct.price);
+  const discount = currentProduct.discount || 0;
+  const hasDiscount = discount > 0;
+  const discountedPrice = hasDiscount ? originalPrice * (1 - discount / 100) : originalPrice;
+  
+  if (hasDiscount) {
+    document.getElementById('originalPrice').style.display = 'block';
+    document.getElementById('originalPriceValue').textContent = originalPrice.toFixed(2);
+    document.getElementById('discountBadge').style.display = 'inline-block';
+    document.getElementById('discountBadge').textContent = `-${discount}%`;
+  }
+  
+  document.getElementById('currentPrice').textContent = discountedPrice.toFixed(2);
+  
+  // Set specifications
+  const specGrid = document.getElementById('specGrid');
+  let specsHTML = '';
+  
+  if (currentProduct.specs) {
+    const specs = currentProduct.specs;
+    
+    // Brand
+    specsHTML += `
+      <div class="spec-item">
+        <span class="spec-label">Brand</span>
+        <span class="spec-value">${currentProduct.brand || 'Not specified'}</span>
+      </div>
+    `;
+    
+    // Condition
+    let conditionText = 'New';
+    if (currentProduct.condition === 'like-new') conditionText = 'Like New';
+    if (currentProduct.condition === 'moderately-used') conditionText = 'Moderately Used';
+    if (currentProduct.condition === 'used') conditionText = 'Like New'; // Legacy support
+    
+    specsHTML += `
+      <div class="spec-item">
+        <span class="spec-label">Condition</span>
+        <span class="spec-value">${conditionText}</span>
+      </div>
+    `;
+    
+    // Category-specific specs
+    if (currentProduct.category === 'laptop') {
+      if (specs.processor) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Processor</span>
+            <span class="spec-value">${specs.processor} ${specs.generation || ''}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.ramType && specs.ramSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">RAM</span>
+            <span class="spec-value">${specs.ramSize}GB ${specs.ramType}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.storage && specs.storage.length > 0) {
+        const storageText = specs.storage.map(s => `${s.type} ${s.size}`).join(' + ');
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Storage</span>
+            <span class="spec-value">${storageText}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.screenSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Screen Size</span>
+            <span class="spec-value">${specs.screenSize}"</span>
+          </div>
+        `;
+      }
+      
+      if (specs.screenQuality) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Display</span>
+            <span class="spec-value">${specs.screenQuality}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.refreshRate) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Refresh Rate</span>
+            <span class="spec-value">${specs.refreshRate} Hz</span>
+          </div>
+        `;
+      }
+      
+      if (specs.touchScreen) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Screen Type</span>
+            <span class="spec-value">${specs.touchScreen}</span>
+          </div>
+        `;
+      }
+      
+      // GPU
+      if (specs.integratedGPU && specs.dedicatedGPU && specs.integratedGPU !== 'None') {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Graphics</span>
+            <span class="spec-value">${specs.integratedGPU} + ${specs.dedicatedGPU}</span>
+          </div>
+        `;
+      } else if (specs.integratedGPU && specs.integratedGPU !== 'None') {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Graphics</span>
+            <span class="spec-value">${specs.integratedGPU}</span>
+          </div>
+        `;
+      } else if (specs.dedicatedGPU) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Graphics</span>
+            <span class="spec-value">${specs.dedicatedGPU}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.batteryLife) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Battery Life</span>
+            <span class="spec-value">Up to ${specs.batteryLife} hours</span>
+          </div>
+        `;
+      }
+      
+    } else if (currentProduct.category === 'desktop') {
+      if (specs.processor) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Processor</span>
+            <span class="spec-value">${specs.processor} ${specs.generation || ''}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.ramType && specs.ramSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">RAM</span>
+            <span class="spec-value">${specs.ramSize}GB ${specs.ramType}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.storage && specs.storage.length > 0) {
+        const storageText = specs.storage.map(s => `${s.type} ${s.size}`).join(' + ');
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Storage</span>
+            <span class="spec-value">${storageText}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.gpu) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Graphics</span>
+            <span class="spec-value">${specs.gpu}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.psu) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Power Supply</span>
+            <span class="spec-value">${specs.psu}W</span>
+          </div>
+        `;
+      }
+      
+      if (specs.caseSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Case Size</span>
+            <span class="spec-value">${specs.caseSize}</span>
+          </div>
+        `;
+      }
+      
+    } else if (currentProduct.category === 'printer') {
+      if (specs.printerType) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Type</span>
+            <span class="spec-value">${specs.printerType}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.printTechnology) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Technology</span>
+            <span class="spec-value">${specs.printTechnology}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.printSpeed) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Print Speed</span>
+            <span class="spec-value">${specs.printSpeed} ppm</span>
+          </div>
+        `;
+      }
+      
+      if (specs.paperSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Paper Size</span>
+            <span class="spec-value">${specs.paperSize}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.connectivity) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Connectivity</span>
+            <span class="spec-value">${specs.connectivity}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.inkType) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Ink Type</span>
+            <span class="spec-value">${specs.inkType}</span>
+          </div>
+        `;
+      }
+      
+    } else if (currentProduct.category === 'tablet') {
+      if (specs.processor) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Processor</span>
+            <span class="spec-value">${specs.processor}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.ramSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">RAM</span>
+            <span class="spec-value">${specs.ramSize} GB</span>
+          </div>
+        `;
+      }
+      
+      if (specs.storage) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Storage</span>
+            <span class="spec-value">${specs.storage} GB</span>
+          </div>
+        `;
+      }
+      
+      if (specs.screenSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Screen Size</span>
+            <span class="spec-value">${specs.screenSize}"</span>
+          </div>
+        `;
+      }
+      
+      if (specs.os) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Operating System</span>
+            <span class="spec-value">${specs.os}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.connectivity) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Connectivity</span>
+            <span class="spec-value">${specs.connectivity}</span>
+          </div>
+        `;
+      }
+      
+    } else if (currentProduct.category === 'allinone') {
+      if (specs.processor) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Processor</span>
+            <span class="spec-value">${specs.processor} ${specs.generation || ''}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.ramSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">RAM</span>
+            <span class="spec-value">${specs.ramSize} GB</span>
+          </div>
+        `;
+      }
+      
+      if (specs.storageSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Storage</span>
+            <span class="spec-value">${specs.storageSize} GB ${specs.storageType || ''}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.screenSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Screen Size</span>
+            <span class="spec-value">${specs.screenSize}"</span>
+          </div>
+        `;
+      }
+      
+      if (specs.screenQuality) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Display</span>
+            <span class="spec-value">${specs.screenQuality}</span>
+          </div>
+        `;
+      }
+    } else if (currentProduct.category === 'minidesktop') {
+      if (specs.processor) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Processor</span>
+            <span class="spec-value">${specs.processor} ${specs.generation || ''}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.ramSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">RAM</span>
+            <span class="spec-value">${specs.ramSize} GB</span>
+          </div>
+        `;
+      }
+      
+      if (specs.storageSize) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Storage</span>
+            <span class="spec-value">${specs.storageSize} GB ${specs.storageType || ''}</span>
+          </div>
+        `;
+      }
+      
+      if (specs.formFactor) {
+        specsHTML += `
+          <div class="spec-item">
+            <span class="spec-label">Form Factor</span>
+            <span class="spec-value">${specs.formFactor}</span>
+          </div>
+        `;
+      }
+    }
+  }
+  
+  specGrid.innerHTML = specsHTML;
+  
+  // Set images
+  const productImages = currentProduct.images && currentProduct.images.length > 0 ? 
+                       currentProduct.images : 
+                       currentProduct.img ? [currentProduct.img] : 
+                       ['https://via.placeholder.com/800x600/eee/999?text=No+Image+Available'];
+  
+  currentImageIndex = 0;
+  displayProductImages(productImages);
+}
+
+// Display product images
+function displayProductImages(images) {
+  const mainImage = document.getElementById('mainImage');
+  const imageCounter = document.getElementById('imageCounter');
+  const thumbnailsContainer = document.getElementById('imageThumbnails');
+  
+  // Set main image
+  mainImage.src = images[0];
+  mainImage.alt = currentProduct.title;
+  
+  // Update counter
+  imageCounter.textContent = `1/${images.length}`;
+  
+  // Create thumbnails
+  thumbnailsContainer.innerHTML = '';
+  
+  images.forEach((image, index) => {
+    const thumbnail = document.createElement('div');
+    thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+    thumbnail.innerHTML = `<img src="${image}" alt="Thumbnail ${index + 1}">`;
+    
+    thumbnail.addEventListener('click', () => {
+      changeImage(index);
+    });
+    
+    thumbnailsContainer.appendChild(thumbnail);
+  });
+  
+  // Show/hide navigation buttons
+  document.getElementById('prevImage').style.display = images.length > 1 ? 'flex' : 'none';
+  document.getElementById('nextImage').style.display = images.length > 1 ? 'flex' : 'none';
+}
+
+// Change image
+function changeImage(index) {
+  const images = currentProduct.images && currentProduct.images.length > 0 ? 
+                currentProduct.images : 
+                currentProduct.img ? [currentProduct.img] : 
+                ['https://via.placeholder.com/800x600/eee/999?text=No+Image+Available'];
+  
+  if (index >= 0 && index < images.length) {
+    currentImageIndex = index;
+    document.getElementById('mainImage').src = images[index];
+    document.getElementById('imageCounter').textContent = `${index + 1}/${images.length}`;
+    
+    // Update active thumbnail
+    document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === index);
+    });
+    
+    // Update modal image if open
+    if (document.getElementById('imageModal').classList.contains('show')) {
+      document.getElementById('modalImage').src = images[index];
+    }
+  }
+}
+
+// Show previous image
+function showPrevImage() {
+  const images = currentProduct.images && currentProduct.images.length > 0 ? 
+                currentProduct.images : 
+                currentProduct.img ? [currentProduct.img] : 
+                ['https://via.placeholder.com/800x600/eee/999?text=No+Image+Available'];
+  
+  const newIndex = (currentImageIndex - 1 + images.length) % images.length;
+  changeImage(newIndex);
+}
+
+// Show next image
+function showNextImage() {
+  const images = currentProduct.images && currentProduct.images.length > 0 ? 
+                currentProduct.images : 
+                currentProduct.img ? [currentProduct.img] : 
+                ['https://via.placeholder.com/800x600/eee/999?text=No+Image+Available'];
+  
+  const newIndex = (currentImageIndex + 1) % images.length;
+  changeImage(newIndex);
+}
+
+// Load similar products - ONLY SAME CATEGORY
+function loadSimilarProducts(currentIndex) {
+  if (!currentProduct) return;
+  
+  // Filter products by same category, excluding current product
+  similarProducts = allProducts.filter((product, index) => {
+    return index !== currentIndex && product.category === currentProduct.category;
+  });
+  
+  // Sort by similarity (same brand first, then by price range)
+  similarProducts.sort((a, b) => {
+    const aBrandMatch = a.brand === currentProduct.brand ? 1 : 0;
+    const bBrandMatch = b.brand === currentProduct.brand ? 1 : 0;
+    
+    if (aBrandMatch !== bBrandMatch) {
+      return bBrandMatch - aBrandMatch;
+    }
+    
+    const aPrice = parseFloat(a.price);
+    const bPrice = parseFloat(b.price);
+    const currentPrice = parseFloat(currentProduct.price);
+    
+    const aPriceDiff = Math.abs(aPrice - currentPrice);
+    const bPriceDiff = Math.abs(bPrice - currentPrice);
+    
+    return aPriceDiff - bPriceDiff;
+  });
+  
+  // Limit to 6 products
+  similarProducts = similarProducts.slice(0, 6);
+  
+  displaySimilarProducts();
+}
+
+// Load compatible products - SPECIFIC ACCESSORIES FOR EACH PRODUCT TYPE
+function loadCompatibleProducts(category, brand) {
+  compatibleProducts = [];
+  
+  // Define compatible product types for each category
+  const compatibleTypesMap = {
+    'laptop': ['mouse', 'keyboard', 'headset', 'laptop bag', 'external hard drive', 'usb hub'],
+    'desktop': ['monitor', 'mouse', 'keyboard', 'headset', 'webcam', 'speakers'],
+    'printer': ['ink', 'toner', 'paper', 'printer cable'],
+    'tablet': ['tablet case', 'stylus', 'screen protector', 'tablet stand'],
+    'allinone': ['wireless mouse', 'wireless keyboard', 'webcam', 'external storage'],
+    'minidesktop': ['monitor', 'wireless mouse', 'wireless keyboard', 'webcam'],
+    'monitor': ['hdmi cable', 'displayport cable', 'monitor stand', 'screen cleaner'],
+    'camera': ['memory card', 'camera bag', 'tripod', 'lens cleaner'],
+    'switch': ['ethernet cable', 'network cable', 'rack mount', 'power cable']
+  };
+  
+  const compatibleTypes = compatibleTypesMap[category] || [];
+  
+  if (compatibleTypes.length > 0) {
+    // First, try to find accessories with matching compatible types
+    compatibleProducts = allProducts.filter(product => {
+      if (product.category !== 'accessories') return false;
+      
+      // Check if product title contains any compatible type
+      const productTitle = product.title.toLowerCase();
+      return compatibleTypes.some(type => productTitle.includes(type));
+    });
+    
+    // If not enough, add some generic accessories
+    if (compatibleProducts.length < 3) {
+      const genericAccessories = allProducts.filter(product => {
+        return product.category === 'accessories' && 
+               !compatibleProducts.includes(product) &&
+               compatibleProducts.length < 6;
+      });
+      
+      compatibleProducts.push(...genericAccessories);
+    }
+    
+    // Limit to 6 products
+    compatibleProducts = compatibleProducts.slice(0, 6);
+    
+    if (compatibleProducts.length > 0) {
+      document.getElementById('compatibleSection').style.display = 'block';
+      displayCompatibleProducts();
+    }
+  }
+}
+
+// Display similar products
+function displaySimilarProducts() {
+  const similarGrid = document.getElementById('similarGrid');
+  
+  if (similarProducts.length === 0) {
+    similarGrid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray);">
+        <p>No similar products found</p>
+      </div>
+    `;
+    return;
+  }
+  
+  similarGrid.innerHTML = similarProducts.map((product, index) => {
+    const originalIndex = allProducts.findIndex(p => p === product);
+    const originalPrice = parseFloat(product.price);
+    const discount = product.discount || 0;
+    const discountedPrice = discount > 0 ? originalPrice * (1 - discount / 100) : originalPrice;
+    
+    return `
+      <div class="product-card">
+        <img class="card-image" src="${product.images && product.images.length > 0 ? product.images[0] : 
+                                      product.img ? product.img : 
+                                      'https://via.placeholder.com/300x200/eee/999?text=No+Image'}" 
+             alt="${product.title}">
+        <div class="card-info">
+          <span class="card-category">${product.category}</span>
+          <h3 class="card-title">${product.title}</h3>
+          <div class="card-price">
+            <span class="currency">MAD</span>
+            ${discountedPrice.toFixed(2)}
+          </div>
+          <button class="view-btn" onclick="viewProduct(${originalIndex})">
+            <i class="fas fa-eye"></i> View Details
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Display compatible products
+function displayCompatibleProducts() {
+  const compatibleGrid = document.getElementById('compatibleGrid');
+  
+  if (compatibleProducts.length === 0) {
+    compatibleGrid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray);">
+        <p>No compatible accessories found</p>
+      </div>
+    `;
+    return;
+  }
+  
+  compatibleGrid.innerHTML = compatibleProducts.map((product, index) => {
+    const originalIndex = allProducts.findIndex(p => p === product);
+    const originalPrice = parseFloat(product.price);
+    const discount = product.discount || 0;
+    const discountedPrice = discount > 0 ? originalPrice * (1 - discount / 100) : originalPrice;
+    
+    return `
+      <div class="product-card">
+        <img class="card-image" src="${product.images && product.images.length > 0 ? product.images[0] : 
+                                      product.img ? product.img : 
+                                      'https://via.placeholder.com/300x200/eee/999?text=No+Image'}" 
+             alt="${product.title}">
+        <div class="card-info">
+          <span class="card-category">${product.category}</span>
+          <h3 class="card-title">${product.title}</h3>
+          <div class="card-price">
+            <span class="currency">MAD</span>
+            ${discountedPrice.toFixed(2)}
+          </div>
+          <button class="view-btn" onclick="viewProduct(${originalIndex})">
+            <i class="fas fa-eye"></i> View Details
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// View product details
+function viewProduct(index) {
+  window.location.href = `product-details.html?id=${index}`;
+}
+
+// Open image modal
+function openImageModal() {
+  const images = currentProduct.images && currentProduct.images.length > 0 ? 
+                currentProduct.images : 
+                currentProduct.img ? [currentProduct.img] : 
+                ['https://via.placeholder.com/800x600/eee/999?text=No+Image+Available'];
+  
+  document.getElementById('modalImage').src = images[currentImageIndex];
+  document.getElementById('imageModal').classList.add('show');
+  document.body.style.overflow = 'hidden'; // Prevent scrolling
+}
+
+// Close image modal
+function closeImageModal() {
+  document.getElementById('imageModal').classList.remove('show');
+  document.body.style.overflow = 'auto'; // Restore scrolling
+}
+
+// Open WhatsApp
+function openWhatsApp() {
+  const message = `Hi, I'm interested in: ${currentProduct.title} (Product ID: ${allProducts.findIndex(p => p === currentProduct)})`;
+  const encodedMessage = encodeURIComponent(message);
+  window.open(`https://wa.me/message/THJVASAIJ23DH1?text=${encodedMessage}`, '_blank');
+}
+</script>
+
+</body>
+</html> 
